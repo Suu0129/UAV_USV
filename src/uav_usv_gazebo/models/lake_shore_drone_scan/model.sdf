@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="lake_shore_drone_scan">
+    <static>true</static>
+
+    <link name="link">
+
+      <visual name="terrain_visual">
+        <geometry>
+          <mesh>
+            <uri>meshes/scene.gltf</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <!-- Keep the scan visual-only. A shallow seabed proxy prevents boats
+           from falling forever without turning the whole lake into solid land. -->
+      <collision name="lake_seabed_collision">
+        <geometry>
+          <box>
+            <size>1800 1920 0.2</size>
+          </box>
+        </geometry>
+        <pose>-135 305 -10.65 0 0 0</pose>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.4</mu>
+              <mu2>0.4</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="lake_marker_buoy_red">
+    <static>true</static>
+    <link name="body">
+      <collision name="float_collision"><pose>0 0 0.42 0 0 0</pose><geometry><cylinder><radius>0.72</radius><length>0.84</length></cylinder></geometry></collision>
+      <collision name="mast_collision"><pose>0 0 2.2 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>2.7</length></cylinder></geometry></collision>
+      <visual name="float"><pose>0 0 0.42 0 0 0</pose><geometry><cylinder><radius>0.74</radius><length>0.84</length></cylinder></geometry><material><ambient>0.7 0.04 0.03 1</ambient><diffuse>1 0.06 0.04 1</diffuse><specular>0.3 0.05 0.04 1</specular></material></visual>
+      <visual name="white_band"><pose>0 0 0.78 0 0 0</pose><geometry><cylinder><radius>0.75</radius><length>0.12</length></cylinder></geometry><material><ambient>0.9 0.88 0.78 1</ambient><diffuse>1 0.98 0.86 1</diffuse></material></visual>
+      <visual name="mast"><pose>0 0 2.2 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>2.7</length></cylinder></geometry><material><ambient>0.05 0.05 0.05 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+      <visual name="topmark"><pose>0 0 3.45 0 0 0</pose><geometry><cylinder><radius>0.34</radius><length>0.42</length></cylinder></geometry><material><ambient>0.7 0.04 0.03 1</ambient><diffuse>1 0.06 0.04 1</diffuse></material></visual>
+      <visual name="lantern"><pose>0 0 3.9 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>1 0.12 0.08 1</ambient><diffuse>1 0.18 0.12 1</diffuse><emissive>0.45 0.04 0.02 1</emissive></material></visual>
+      <light name="red_buoy_light" type="point"><pose>0 0 3.9 0 0 0</pose><cast_shadows>false</cast_shadows><intensity>1.2</intensity><diffuse>1 0.08 0.04 1</diffuse><attenuation><range>24</range><constant>0.7</constant><linear>0.04</linear><quadratic>0.002</quadratic></attenuation></light>
+    </link>
+  </model>
+</sdf>

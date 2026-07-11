@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="lake_net_barrier">
+    <static>true</static>
+    <link name="barrier">
+      <collision name="net_collision"><pose>0 0 0.85 0 0 0</pose><geometry><box><size>88 0.7 1.7</size></box></geometry></collision>
+      <visual name="net_panel"><pose>0 0 0.85 0 0 0</pose><geometry><box><size>88 0.08 1.55</size></box></geometry><material><ambient>0.02 0.10 0.12 0.42</ambient><diffuse>0.04 0.30 0.34 0.42</diffuse><specular>0.20 0.35 0.36 1</specular></material></visual>
+      <visual name="top_rope"><pose>0 0 1.65 1.5708 0 1.5708</pose><geometry><cylinder><radius>0.06</radius><length>88</length></cylinder></geometry><material><ambient>0.65 0.50 0.12 1</ambient><diffuse>0.95 0.72 0.18 1</diffuse></material></visual>
+      <visual name="bottom_rope"><pose>0 0 0.12 1.5708 0 1.5708</pose><geometry><cylinder><radius>0.05</radius><length>88</length></cylinder></geometry><material><ambient>0.10 0.10 0.09 1</ambient><diffuse>0.20 0.20 0.18 1</diffuse></material></visual>
+      <visual name="float_1"><pose>-36 0 1.72 0 0 0</pose><geometry><sphere><radius>0.34</radius></sphere></geometry><material><ambient>0.9 0.62 0.02 1</ambient><diffuse>1.0 0.80 0.05 1</diffuse></material></visual>
+      <visual name="float_2"><pose>-18 0 1.72 0 0 0</pose><geometry><sphere><radius>0.34</radius></sphere></geometry><material><ambient>0.9 0.62 0.02 1</ambient><diffuse>1.0 0.80 0.05 1</diffuse></material></visual>
+      <visual name="float_3"><pose>0 0 1.72 0 0 0</pose><geometry><sphere><radius>0.34</radius></sphere></geometry><material><ambient>0.9 0.62 0.02 1</ambient><diffuse>1.0 0.80 0.05 1</diffuse></material></visual>
+      <visual name="float_4"><pose>18 0 1.72 0 0 0</pose><geometry><sphere><radius>0.34</radius></sphere></geometry><material><ambient>0.9 0.62 0.02 1</ambient><diffuse>1.0 0.80 0.05 1</diffuse></material></visual>
+      <visual name="float_5"><pose>36 0 1.72 0 0 0</pose><geometry><sphere><radius>0.34</radius></sphere></geometry><material><ambient>0.9 0.62 0.02 1</ambient><diffuse>1.0 0.80 0.05 1</diffuse></material></visual>
+      <visual name="left_marker"><pose>-44.6 0 1.2 0 0 0</pose><geometry><cylinder><radius>0.16</radius><length>2.4</length></cylinder></geometry><material><ambient>0.8 0.05 0.03 1</ambient><diffuse>1 0.08 0.04 1</diffuse></material></visual>
+      <visual name="right_marker"><pose>44.6 0 1.2 0 0 0</pose><geometry><cylinder><radius>0.16</radius><length>2.4</length></cylinder></geometry><material><ambient>0.02 0.48 0.13 1</ambient><diffuse>0.04 0.82 0.22 1</diffuse></material></visual>
+    </link>
+  </model>
+</sdf>

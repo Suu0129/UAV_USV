@@ -32,3 +32,4 @@ Makefile
 
 # Large third-party source trees downloaded by setup scripts
 third_party/PX4-Autopilot/
+src/vrx/

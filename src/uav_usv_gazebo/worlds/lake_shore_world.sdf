@@ -1,0 +1,542 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+
+  <world name="lake_shore_world">
+
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+
+    <plugin filename="gz-sim-contact-system"
+            name="gz::sim::systems::Contact"/>
+
+    <plugin filename="gz-sim-buoyancy-system"
+            name="gz::sim::systems::Buoyancy">
+      <uniform_fluid_density>1000</uniform_fluid_density>
+    </plugin>
+
+    <physics name="water_physics" type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6.0e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+
+    <scene>
+      <grid>false</grid>
+      <ambient>0.42 0.42 0.42 1</ambient>
+      <background>0.70 0.70 0.72 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <pose>0 0 200 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.2 -0.9</direction>
+    </light>
+
+    <model name="lake_water_surface">
+      <static>true</static>
+      <pose>-134 304 0 0 0 0</pose>
+      <link name="water_link">
+        <visual name="transparent_water_visual">
+          <pose>0 0 0.02 0 0 0</pose>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1440 1440</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.00 0.12 0.18 0.42</ambient>
+            <diffuse>0.00 0.22 0.32 0.42</diffuse>
+            <specular>0.08 0.12 0.14 1</specular>
+          </material>
+        </visual>
+        <collision name="water_collision_area">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1440 1440</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://lake_waves_large</uri>
+      <name>lake_animated_waves</name>
+      <pose>-134 304 0.035 0 0 0</pose>
+    </include>
+
+    <model name="lake_collision_boundaries">
+      <static>true</static>
+      <link name="boundary_link">
+        <collision name="north_boundary_collision">
+          <pose>0 725 3.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1460 3 7</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="south_boundary_collision">
+          <pose>0 -725 3.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1460 3 7</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="east_boundary_collision">
+          <pose>725 0 3.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3 1460 7</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="west_boundary_collision">
+          <pose>-725 0 3.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3 1460 7</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <pose>-134 304 0 0 0 0</pose>
+    </model>
+
+    <!-- Invisible shore collision blocks following the scanned bay shoreline. -->
+    <model name="bay_shore_invisible_collision_blocks">
+      <static>true</static>
+      <link name="shore_collision_link">
+        <collision name="shore_collision_block_01">
+          <pose>-108.029 599.658 2.4 0 0 -0.0982</pose>
+          <geometry>
+            <box>
+              <size>65.016 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_02">
+          <pose>-41.189 607.623 2.4 0 0 0.2868</pose>
+          <geometry>
+            <box>
+              <size>82.103 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_03">
+          <pose>85.813 570.178 2.4 0 0 -0.4929</pose>
+          <geometry>
+            <box>
+              <size>209.376 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_04">
+          <pose>160.397 467.716 2.4 0 0 -1.8488</pose>
+          <geometry>
+            <box>
+              <size>117.541 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_05">
+          <pose>134.163 381.019 2.4 0 0 -1.8906</pose>
+          <geometry>
+            <box>
+              <size>73.656 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_06">
+          <pose>100.981 214.198 2.4 0 0 -1.7361</pose>
+          <geometry>
+            <box>
+              <size>277.174 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_07">
+          <pose>28.928 46.783 2.4 0 0 -2.5525</pose>
+          <geometry>
+            <box>
+              <size>124.454 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_08">
+          <pose>-49.449 4.890 2.4 0 0 -2.8471</pose>
+          <geometry>
+            <box>
+              <size>65.016 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_09">
+          <pose>-108.029 -6.763 2.4 0 0 -3.0434</pose>
+          <geometry>
+            <box>
+              <size>65.016 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_10">
+          <pose>-167.755 -6.763 2.4 0 0 3.0434</pose>
+          <geometry>
+            <box>
+              <size>65.016 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_11">
+          <pose>-226.335 4.890 2.4 0 0 2.8471</pose>
+          <geometry>
+            <box>
+              <size>65.016 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_12">
+          <pose>-281.515 27.747 2.4 0 0 2.6507</pose>
+          <geometry>
+            <box>
+              <size>65.015 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_13">
+          <pose>-331.177 60.929 2.4 0 0 2.4544</pose>
+          <geometry>
+            <box>
+              <size>65.016 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_14">
+          <pose>-373.410 103.162 2.4 0 0 2.2580</pose>
+          <geometry>
+            <box>
+              <size>65.016 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_15">
+          <pose>-406.592 152.824 2.4 0 0 2.0617</pose>
+          <geometry>
+            <box>
+              <size>65.016 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_16">
+          <pose>-429.449 208.005 2.4 0 0 1.8653</pose>
+          <geometry>
+            <box>
+              <size>65.015 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_17">
+          <pose>-441.101 266.584 2.4 0 0 1.6690</pose>
+          <geometry>
+            <box>
+              <size>65.017 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_18">
+          <pose>-441.101 326.312 2.4 0 0 1.4726</pose>
+          <geometry>
+            <box>
+              <size>65.016 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_19">
+          <pose>-429.449 384.891 2.4 0 0 1.2763</pose>
+          <geometry>
+            <box>
+              <size>65.016 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_20">
+          <pose>-406.592 440.072 2.4 0 0 1.0799</pose>
+          <geometry>
+            <box>
+              <size>65.015 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_21">
+          <pose>-373.410 489.732 2.4 0 0 0.8836</pose>
+          <geometry>
+            <box>
+              <size>65.016 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_22">
+          <pose>-331.177 531.966 2.4 0 0 0.6872</pose>
+          <geometry>
+            <box>
+              <size>65.016 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_23">
+          <pose>-281.515 565.149 2.4 0 0 0.4909</pose>
+          <geometry>
+            <box>
+              <size>65.015 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_24">
+          <pose>-226.335 588.005 2.4 0 0 0.2945</pose>
+          <geometry>
+            <box>
+              <size>65.016 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="shore_collision_block_25">
+          <pose>-167.755 599.658 2.4 0 0 0.0982</pose>
+          <geometry>
+            <box>
+              <size>65.016 8 5.2</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://lake_shore_drone_scan</uri>
+      <name>lake_shore_drone_scan_1</name>
+      <pose>0 0 10.4 0 0 0</pose>
+    </include>
+
+    <!-- Shore facilities for UAV / USV coordination. -->
+    <include>
+      <uri>model://uav_launch_platform_3tier</uri>
+      <name>north_luxury_uav_launch_platform</name>
+      <pose>-88.00046 466.90381 0 -0.02 0 -1.5708</pose>
+    </include>
+
+    <include>
+      <uri>model://luxury_shore_base_station</uri>
+      <name>east_luxury_shore_base_station</name>
+      <pose>15.02347 404.99976 0 0 0 -3.1416</pose>
+    </include>
+
+    <!-- Deterministic random marker buoys over the open lake surface. -->
+    <include>
+      <uri>model://lake_marker_buoy_red</uri>
+      <name>random_red_buoy_01</name>
+      <pose>-160.4 456.9 0 0 0 0.06</pose>
+    </include>
+    <include>
+      <uri>model://lake_marker_buoy_green</uri>
+      <name>random_green_buoy_02</name>
+      <pose>-145.0 84.0 0 0 0 -2.57</pose>
+    </include>
+    <include>
+      <uri>model://lake_marker_buoy_red</uri>
+      <name>random_red_buoy_03</name>
+      <pose>-97.4 567.2 0 0 0 -2.84</pose>
+    </include>
+    <include>
+      <uri>model://lake_marker_buoy_green</uri>
+      <name>random_green_buoy_04</name>
+      <pose>-154.7 574.1 0 0 0 -2.45</pose>
+    </include>
+    <include>
+      <uri>model://lake_marker_buoy_red</uri>
+      <name>random_red_buoy_05</name>
+      <pose>-28.1 178.8 0 0 0 0.80</pose>
+    </include>
+    <include>
+      <uri>model://lake_marker_buoy_green</uri>
+      <name>random_green_buoy_06</name>
+      <pose>-327.1 161.0 0 0 0 1.83</pose>
+    </include>
+    <include>
+      <uri>model://lake_marker_buoy_red</uri>
+      <name>random_red_buoy_07</name>
+      <pose>-76.7 289.0 0 0 0 -0.49</pose>
+    </include>
+    <include>
+      <uri>model://lake_marker_buoy_green</uri>
+      <name>random_green_buoy_08</name>
+      <pose>-76.4 73.8 0 0 0 -2.74</pose>
+    </include>
+
+    <!-- Irregular reef / rock outcrops scattered across the lake. -->
+    <include>
+      <uri>model://lake_reef_outcrop</uri>
+      <name>random_reef_01</name>
+      <pose>-108.1 522.8 -0.18 0 0 -0.74</pose>
+    </include>
+    <include>
+      <uri>model://lake_reef_outcrop</uri>
+      <name>random_reef_02</name>
+      <pose>-305.6 54.3 -0.22 0 0 3.12</pose>
+    </include>
+    <include>
+      <uri>model://lake_reef_outcrop</uri>
+      <name>random_reef_03</name>
+      <pose>-187.6 153.5 -0.15 0 0 0.18</pose>
+    </include>
+    <include>
+      <uri>model://lake_reef_outcrop</uri>
+      <name>random_reef_04</name>
+      <pose>-278.5 299.5 -0.2 0 0 2.96</pose>
+    </include>
+    <include>
+      <uri>model://lake_reef_outcrop</uri>
+      <name>random_reef_05</name>
+      <pose>-42.4 446.6 -0.16 0 0 2.27</pose>
+    </include>
+    <include>
+      <uri>model://lake_reef_outcrop</uri>
+      <name>random_reef_06</name>
+      <pose>-100.2 230.1 -0.21 0 0 -3.07</pose>
+    </include>
+    <include>
+      <uri>model://lake_reef_outcrop</uri>
+      <name>random_reef_07</name>
+      <pose>-214.8 508.4 -0.18 0 0 1.39</pose>
+    </include>
+    <include>
+      <uri>model://lake_reef_outcrop</uri>
+      <name>random_reef_08</name>
+      <pose>-229.9 270.8 -0.16 0 0 1.14</pose>
+    </include>
+    <include>
+      <uri>model://lake_reef_outcrop</uri>
+      <name>random_reef_09</name>
+      <pose>-311.4 455.4 -0.23 0 0 0.23</pose>
+    </include>
+    <include>
+      <uri>model://lake_reef_outcrop</uri>
+      <name>random_reef_10</name>
+      <pose>-310.3 368.6 -0.2 0 0 -1.46</pose>
+    </include>
+
+    <!-- Pursuit scenario obstacles kept inside the scanned bay. -->
+    <include>
+      <uri>model://lake_net_barrier</uri>
+      <name>pursuit_net_barrier_west</name>
+      <pose>-335 315 0 0 0 0.35</pose>
+    </include>
+    <include>
+      <uri>model://lake_net_barrier</uri>
+      <name>pursuit_net_barrier_north</name>
+      <pose>-195 525 0 0 0 -0.15</pose>
+    </include>
+    <include>
+      <uri>model://lake_net_barrier</uri>
+      <name>pursuit_net_barrier_south_gate</name>
+      <pose>-100 135 0 0 0 0.75</pose>
+    </include>
+
+    <include>
+      <uri>model://lake_half_submerged_container</uri>
+      <name>pursuit_container_mid_01</name>
+      <pose>-300 210 0 0 0 0.35</pose>
+    </include>
+    <include>
+      <uri>model://lake_half_submerged_container</uri>
+      <name>pursuit_container_mid_02</name>
+      <pose>-65 390 0 0 0 -0.72</pose>
+    </include>
+    <include>
+      <uri>model://lake_half_submerged_container</uri>
+      <name>pursuit_container_south_03</name>
+      <pose>-235 475 0 0 0 1.1</pose>
+    </include>
+
+    <include>
+      <uri>model://lake_driftwood_cluster</uri>
+      <name>pursuit_driftwood_01</name>
+      <pose>-165 320 0 0 0 0.65</pose>
+    </include>
+    <include>
+      <uri>model://lake_driftwood_cluster</uri>
+      <name>pursuit_driftwood_02</name>
+      <pose>-280 115 0 0 0 -0.35</pose>
+    </include>
+    <include>
+      <uri>model://lake_driftwood_cluster</uri>
+      <name>pursuit_driftwood_03</name>
+      <pose>-60 230 0 0 0 1.25</pose>
+    </include>
+    <include>
+      <uri>model://lake_driftwood_cluster</uri>
+      <name>pursuit_driftwood_04</name>
+      <pose>-320 390 0 0 0 -1.15</pose>
+    </include>
+
+    <include>
+      <uri>model://lake_floating_barrel_cluster</uri>
+      <name>pursuit_barrels_01</name>
+      <pose>-215 255 0 0 0 0.2</pose>
+    </include>
+    <include>
+      <uri>model://lake_floating_barrel_cluster</uri>
+      <name>pursuit_barrels_02</name>
+      <pose>-130 500 0 0 0 -0.95</pose>
+    </include>
+    <include>
+      <uri>model://lake_floating_barrel_cluster</uri>
+      <name>pursuit_barrels_03</name>
+      <pose>-245 70 0 0 0 1.75</pose>
+    </include>
+    <include>
+      <uri>model://lake_floating_barrel_cluster</uri>
+      <name>pursuit_barrels_04</name>
+      <pose>-95 155 0 0 0 0.9</pose>
+    </include>
+    <include>
+      <uri>model://lake_floating_barrel_cluster</uri>
+      <name>pursuit_barrels_05</name>
+      <pose>-350 285 0 0 0 -1.8</pose>
+    </include>
+
+    <include>
+      <uri>model://lake_sensor_float_platform</uri>
+      <name>pursuit_sensor_platform_01</name>
+      <pose>-290 360 0 0 0 0.05</pose>
+    </include>
+    <include>
+      <uri>model://lake_sensor_float_platform</uri>
+      <name>pursuit_sensor_platform_02</name>
+      <pose>-55 470 0 0 0 -0.4</pose>
+    </include>
+
+  </world>
+
+</sdf>

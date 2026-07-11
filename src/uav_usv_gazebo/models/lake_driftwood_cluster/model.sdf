@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="lake_driftwood_cluster">
+    <static>true</static>
+    <link name="wood">
+      <collision name="log_a_collision"><pose>0 0 0.18 0 1.5708 0.18</pose><geometry><cylinder><radius>0.24</radius><length>7.0</length></cylinder></geometry></collision>
+      <collision name="log_b_collision"><pose>0.8 1.05 0.17 0 1.5708 -0.28</pose><geometry><cylinder><radius>0.18</radius><length>5.2</length></cylinder></geometry></collision>
+      <collision name="plank_collision"><pose>-1.1 -0.85 0.16 0.06 0.02 0.55</pose><geometry><box><size>4.6 0.55 0.18</size></box></geometry></collision>
+      <visual name="log_a"><pose>0 0 0.18 0 1.5708 0.18</pose><geometry><cylinder><radius>0.25</radius><length>7.1</length></cylinder></geometry><material><ambient>0.22 0.12 0.055 1</ambient><diffuse>0.42 0.24 0.10 1</diffuse><specular>0.07 0.04 0.02 1</specular></material></visual>
+      <visual name="log_b"><pose>0.8 1.05 0.17 0 1.5708 -0.28</pose><geometry><cylinder><radius>0.19</radius><length>5.3</length></cylinder></geometry><material><ambient>0.18 0.10 0.05 1</ambient><diffuse>0.34 0.20 0.09 1</diffuse></material></visual>
+      <visual name="plank"><pose>-1.1 -0.85 0.16 0.06 0.02 0.55</pose><geometry><box><size>4.7 0.58 0.2</size></box></geometry><material><ambient>0.24 0.15 0.075 1</ambient><diffuse>0.46 0.30 0.16 1</diffuse></material></visual>
+      <visual name="wet_shadow"><pose>0 0 0.04 0 0 0</pose><geometry><box><size>7.6 2.6 0.04</size></box></geometry><material><ambient>0.02 0.025 0.02 0.5</ambient><diffuse>0.03 0.035 0.03 0.5</diffuse></material></visual>
+    </link>
+  </model>
+</sdf>

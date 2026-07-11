@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="lake_half_submerged_container">
+    <static>true</static>
+    <link name="container">
+      <collision name="container_collision"><pose>0 0 0.48 0.03 -0.08 0</pose><geometry><box><size>8.2 2.5 1.2</size></box></geometry></collision>
+      <visual name="container_body"><pose>0 0 0.48 0.03 -0.08 0</pose><geometry><box><size>8.2 2.5 1.2</size></box></geometry><material><ambient>0.42 0.12 0.055 1</ambient><diffuse>0.70 0.22 0.09 1</diffuse><specular>0.16 0.08 0.04 1</specular></material></visual>
+      <visual name="top_rib_1"><pose>-2.7 0 1.12 0.03 -0.08 0</pose><geometry><box><size>0.16 2.62 0.12</size></box></geometry><material><ambient>0.24 0.07 0.03 1</ambient><diffuse>0.46 0.13 0.06 1</diffuse></material></visual>
+      <visual name="top_rib_2"><pose>0 0 1.12 0.03 -0.08 0</pose><geometry><box><size>0.16 2.62 0.12</size></box></geometry><material><ambient>0.24 0.07 0.03 1</ambient><diffuse>0.46 0.13 0.06 1</diffuse></material></visual>
+      <visual name="top_rib_3"><pose>2.7 0 1.12 0.03 -0.08 0</pose><geometry><box><size>0.16 2.62 0.12</size></box></geometry><material><ambient>0.24 0.07 0.03 1</ambient><diffuse>0.46 0.13 0.06 1</diffuse></material></visual>
+      <visual name="warning_stripe"><pose>4.16 0 0.85 0.03 -0.08 0</pose><geometry><box><size>0.08 2.65 0.16</size></box></geometry><material><ambient>0.95 0.72 0.02 1</ambient><diffuse>1.0 0.86 0.04 1</diffuse><emissive>0.08 0.05 0 1</emissive></material></visual>
+    </link>
+  </model>
+</sdf>
