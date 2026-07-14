@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="usv_01_landing_boat">
+  <xacro:arg name="prefix" default="usv_01/"/>
+
+  <material name="boat_black">
+    <color rgba="0.03 0.03 0.035 1"/>
+  </material>
+  <material name="sensor_blue">
+    <color rgba="0.05 0.25 0.75 1"/>
+  </material>
+  <material name="landing_pad_gray">
+    <color rgba="0.35 0.35 0.32 1"/>
+  </material>
+
+  <link name="$(arg prefix)base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="5.61 3.135 0.625"/>
+      </geometry>
+      <material name="boat_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="5.61 3.135 0.625"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="$(arg prefix)imu_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.18 0.12 0.08"/>
+      </geometry>
+      <material name="sensor_blue"/>
+    </visual>
+  </link>
+  <joint name="usv_01_imu_joint" type="fixed">
+    <parent link="$(arg prefix)base_link"/>
+    <child link="$(arg prefix)imu_link"/>
+    <origin xyz="0 0 0.5625" rpy="0 0 0"/>
+  </joint>
+
+  <link name="$(arg prefix)mid360_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.09" length="0.08"/>
+      </geometry>
+      <material name="sensor_blue"/>
+    </visual>
+  </link>
+  <joint name="usv_01_mid360_joint" type="fixed">
+    <parent link="$(arg prefix)base_link"/>
+    <child link="$(arg prefix)mid360_link"/>
+    <origin xyz="0.9075 0 1.5625" rpy="0 0 0"/>
+  </joint>
+
+  <link name="$(arg prefix)front_camera_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.16 0.10 0.10"/>
+      </geometry>
+      <material name="sensor_blue"/>
+    </visual>
+  </link>
+  <joint name="usv_01_front_camera_joint" type="fixed">
+    <parent link="$(arg prefix)base_link"/>
+    <child link="$(arg prefix)front_camera_link"/>
+    <origin xyz="2.31825 0 1.075" rpy="0 0 0"/>
+  </joint>
+
+  <link name="$(arg prefix)landing_pad_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="1.2 1.2 0.04"/>
+      </geometry>
+      <material name="landing_pad_gray"/>
+    </visual>
+  </link>
+  <joint name="usv_01_landing_pad_joint" type="fixed">
+    <parent link="$(arg prefix)base_link"/>
+    <child link="$(arg prefix)landing_pad_link"/>
+    <origin xyz="-1.518 0 0.56" rpy="0 0 0"/>
+  </joint>
+</robot>
