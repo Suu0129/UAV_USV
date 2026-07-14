@@ -9,6 +9,18 @@ install(PROGRAMS
   RENAME uav_fleet_agent
 )
 
+install(PROGRAMS
+  scripts/uav_goal_executor.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME uav_goal_executor
+)
+
+install(PROGRAMS
+  scripts/mock_camera_detector.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME mock_camera_detector
+)
+
 install(FILES README.md DESTINATION share/${PROJECT_NAME})
 
 ament_package()
