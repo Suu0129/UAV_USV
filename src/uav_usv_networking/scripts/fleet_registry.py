@@ -11,6 +11,8 @@ from uav_usv_interfaces.msg import FleetMemberArray
 
 @dataclass
 class MemberRecord:
+    """注册表内部保存的单个成员状态。"""
+
     heartbeat: FleetMember
     last_seen_s: float
     last_duplicate_warning_s: float = 0.0
@@ -22,6 +24,7 @@ class FleetRegistry(Node):
     def __init__(self):
         super().__init__('fleet_registry')
 
+        # 时间参数控制成员从在线、离线到删除的状态流转。
         self.declare_parameter('heartbeat_timeout_s', 3.0)
         self.declare_parameter('stale_remove_s', 10.0)
         self.declare_parameter('publish_rate_hz', 2.0)
@@ -43,6 +46,7 @@ class FleetRegistry(Node):
         publish_rate_hz = float(self.get_parameter('publish_rate_hz').value)
         publish_period_s = 1.0 / max(publish_rate_hz, 0.1)
 
+        # members 以 vehicle_id 为键，保存该载体最近一次合法心跳。
         self.members = {}
         self.create_subscription(
             FleetMember, '/fleet/heartbeats', self._on_heartbeat, 50
@@ -57,9 +61,11 @@ class FleetRegistry(Node):
         )
 
     def _now_seconds(self):
+        """返回 ROS 时钟下的当前秒数，便于计算心跳超时。"""
         return self.get_clock().now().nanoseconds * 1e-9
 
     def _should_warn_duplicate(self, record, now_s, instance_id):
+        """同 vehicle_id 但 instance_id 不同时，严格判定为重复实例。"""
         warning_ready = (
             now_s - record.last_duplicate_warning_s
             >= self.duplicate_warning_interval_s
@@ -72,6 +78,7 @@ class FleetRegistry(Node):
         )
 
     def _on_heartbeat(self, msg):
+        """处理单条心跳：校验身份、注册新成员或更新已有成员。"""
         vehicle_id = msg.vehicle_id.strip()
         if not vehicle_id:
             self.get_logger().warn('ignored heartbeat with empty vehicle_id')
@@ -123,6 +130,7 @@ class FleetRegistry(Node):
         record.last_seen_s = now_s
 
     def _publish_members(self):
+        """周期发布成员列表，并在发布前更新在线/离线/过期删除状态。"""
         now_s = self._now_seconds()
         array = FleetMemberArray()
         array.header.stamp = self.get_clock().now().to_msg()
@@ -133,12 +141,14 @@ class FleetRegistry(Node):
             record = self.members[vehicle_id]
             age_s = now_s - record.last_seen_s
 
+            # 超过 stale_remove_s 的成员不再发布，避免列表长期保留死节点。
             if age_s > self.stale_remove_s:
                 expired_ids.append(vehicle_id)
                 continue
 
             member = copy.deepcopy(record.heartbeat)
             member.header.stamp = array.header.stamp
+            # 超过 heartbeat_timeout_s 但未过期删除的成员会显示为离线。
             member.online = age_s <= self.heartbeat_timeout_s
             array.members.append(member)
 
