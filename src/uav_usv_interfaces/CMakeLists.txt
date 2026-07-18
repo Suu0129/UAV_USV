@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.8)
 project(uav_usv_interfaces)
 
 find_package(ament_cmake REQUIRED)
@@ -23,6 +23,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/SensorStatus.msg"
   "msg/FleetMember.msg"
   "msg/FleetMemberArray.msg"
+  "srv/RegisterFleetMember.srv"
+  "srv/UnregisterFleetMember.srv"
   DEPENDENCIES
     builtin_interfaces
     geographic_msgs

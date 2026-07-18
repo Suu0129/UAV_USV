@@ -1,45 +1,76 @@
-# uav_usv_networking 验收测试
+# uav_usv_networking 验收说明
 
-本文档对应《第一阶段五人并行开发任务书》中成员 D 的验收要求。
+本文档对应《第一阶段五人并行开发任务书》中成员 D 当前已经实现的 networking 功能验收。
 
-## 1. 验收目标
+当前实现不再是“节点启动后直接发心跳”，而是“先向注册中心申请注册，注册成功后才允许发布 `/fleet/heartbeats`”。
 
-需要验证以下内容：
+## 1. 验收范围
 
-1. 可以启动组网演示。
-2. `/fleet/heartbeats` 持续发布心跳。
-3. `/fleet/members` 中出现 `uav_01`、`uav_02`、`usv_01`、`usv_02`。
-4. 停止一个模拟节点后，约 3 秒内被标记为离线。
-5. 恢复该节点后，成员可以重新显示在线。
-6. 可选地验证丢包和延迟参数生效。
+本次验收覆盖以下能力：
+
+1. `fleet_registry` 正常启动，并提供注册服务与注销服务。
+2. `mock_fleet_member` 只有在注册成功后才开始发布心跳。
+3. `/fleet/members` 能稳定发布当前编队成员列表。
+4. 成员停止心跳后，会先离线，再在超时后被移除。
+5. 同一个 `vehicle_id` 不能被两个存活进程同时注册成功。
+6. 重复 ID 进程会在注册阶段被拒绝，而不是先发心跳再事后告警。
 
 ## 2. 前置条件
 
-在开始之前，必须先满足这两个条件：
-
-1. `uav_usv_interfaces` 已提供以下消息：
-
-```text
-uav_usv_interfaces/msg/FleetMember
-uav_usv_interfaces/msg/FleetMemberArray
-```
-
-2. 工作区可以成功编译：
+执行验收前，需要先编译并加载工作区：
 
 ```bash
 cd ~/UAV_USV
 source /opt/ros/humble/setup.bash
-colcon build --packages-up-to uav_usv_networking --symlink-install
+colcon build --packages-select uav_usv_interfaces uav_usv_networking --symlink-install
 source install/setup.bash
 ```
 
-如果接口消息还没有合入，下面的运行验收无法通过。
+期望结果：
 
-## 3. 快速验收
+- `uav_usv_interfaces` 编译成功。
+- `uav_usv_networking` 编译成功。
+- 可以执行下面两个命令：
 
-这一步对应任务书里的标准启动方式。
+```bash
+ros2 run uav_usv_networking fleet_registry
+ros2 run uav_usv_networking mock_fleet_member
+```
 
-终端 1：
+## 3. 接口验收
+
+先确认注册中心已经暴露服务接口。
+
+终端 1：启动注册中心
+
+```bash
+cd ~/UAV_USV
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 run uav_usv_networking fleet_registry --ros-args \
+  -p heartbeat_timeout_s:=3.0 \
+  -p stale_remove_s:=10.0
+```
+
+终端 2：查看服务列表
+
+```bash
+cd ~/UAV_USV
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 service list | grep /fleet/
+```
+
+期望结果：
+
+- 能看到 `/fleet/register_member`
+- 能看到 `/fleet/unregister_member`
+
+## 4. 基础启动验收
+
+这一部分验证“唯一 ID 成员可以正常注册并开始发心跳”。
+
+终端 1：启动演示
 
 ```bash
 cd ~/UAV_USV
@@ -50,7 +81,16 @@ ros2 launch uav_usv_networking phase1_fleet_demo.launch.py \
   usv_count:=2
 ```
 
-终端 2：
+终端 2：查看成员列表
+
+```bash
+cd ~/UAV_USV
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 topic echo /fleet/members
+```
+
+终端 3：查看心跳频率
 
 ```bash
 cd ~/UAV_USV
@@ -61,29 +101,17 @@ ros2 topic hz /fleet/heartbeats
 
 期望结果：
 
-- 心跳频率稳定，大约接近 `8 Hz`。
-- 原因是默认有 4 个成员，每个成员默认 `2 Hz`。
+- 注册中心日志中能看到 `uav_01`、`uav_02`、`usv_01`、`usv_02` 的注册成功日志。
+- `/fleet/members` 中能看到 4 个成员。
+- 每个成员的 `online` 为 `true`。
+- `/fleet/heartbeats` 持续有数据。
+- 4 个成员都按默认 `2 Hz` 发心跳时，汇总频率通常接近 `8 Hz`。
 
-终端 3：
+## 5. 在线、离线、过期删除验收
 
-```bash
-cd ~/UAV_USV
-source /opt/ros/humble/setup.bash
-source install/setup.bash
-ros2 topic echo /fleet/members
-```
+这一部分建议分开启动节点，方便单独停止某一个成员。
 
-期望结果：
-
-- 成员列表中包含 `uav_01`、`uav_02`、`usv_01`、`usv_02`。
-- 每个成员的 `online` 应为 `true`。
-- `header.frame_id` 应为 `map`。
-
-## 4. 离线检测验收
-
-为了更容易单独停止某一个成员，推荐在这个环节把注册表和成员节点分开启动。
-
-终端 1：启动注册表
+终端 1：启动注册中心
 
 ```bash
 cd ~/UAV_USV
@@ -102,27 +130,10 @@ source /opt/ros/humble/setup.bash
 source install/setup.bash
 ros2 run uav_usv_networking mock_fleet_member --ros-args \
   -p vehicle_id:=uav_01 \
-  -p vehicle_type:=uav \
-  -p heartbeat_rate_hz:=2.0 \
-  -p initial_x:=0.0 \
-  -p initial_y:=0.0
+  -p vehicle_type:=uav
 ```
 
-终端 3：启动 `uav_02`
-
-```bash
-cd ~/UAV_USV
-source /opt/ros/humble/setup.bash
-source install/setup.bash
-ros2 run uav_usv_networking mock_fleet_member --ros-args \
-  -p vehicle_id:=uav_02 \
-  -p vehicle_type:=uav \
-  -p heartbeat_rate_hz:=2.0 \
-  -p initial_x:=0.0 \
-  -p initial_y:=5.0
-```
-
-终端 4：启动 `usv_01`
+终端 3：启动 `usv_01`
 
 ```bash
 cd ~/UAV_USV
@@ -130,27 +141,10 @@ source /opt/ros/humble/setup.bash
 source install/setup.bash
 ros2 run uav_usv_networking mock_fleet_member --ros-args \
   -p vehicle_id:=usv_01 \
-  -p vehicle_type:=usv \
-  -p heartbeat_rate_hz:=2.0 \
-  -p initial_x:=10.0 \
-  -p initial_y:=0.0
+  -p vehicle_type:=usv
 ```
 
-终端 5：启动 `usv_02`
-
-```bash
-cd ~/UAV_USV
-source /opt/ros/humble/setup.bash
-source install/setup.bash
-ros2 run uav_usv_networking mock_fleet_member --ros-args \
-  -p vehicle_id:=usv_02 \
-  -p vehicle_type:=usv \
-  -p heartbeat_rate_hz:=2.0 \
-  -p initial_x:=10.0 \
-  -p initial_y:=5.0
-```
-
-终端 6：观察成员列表
+终端 4：观察成员列表
 
 ```bash
 cd ~/UAV_USV
@@ -159,35 +153,54 @@ source install/setup.bash
 ros2 topic echo /fleet/members
 ```
 
-### 4.1 离线测试
+### 5.1 离线判定
 
-在 `uav_02` 所在终端按 `Ctrl+C` 停止节点。
-
-期望结果：
-
-- 大约 3 秒后，`/fleet/members` 中 `uav_02.online` 变为 `false`。
-- 其他成员仍保持 `online: true`。
-
-### 4.2 恢复测试
-
-重新执行 `uav_02` 的启动命令。
+停止 `uav_01` 所在终端。
 
 期望结果：
 
-- `uav_02` 重新出现在成员列表中。
-- `uav_02.online` 恢复为 `true`。
+- 大约 3 秒后，`uav_01.online` 变为 `false`。
+- `usv_01` 仍保持 `online: true`。
 
-### 4.3 过期删除测试
+### 5.2 过期删除
 
-保持 `uav_02` 停止不重启。
+保持 `uav_01` 不重启。
 
 期望结果：
 
-- 大约 10 秒后，`uav_02` 从 `/fleet/members` 列表中消失。
+- 大约 10 秒后，`uav_01` 从 `/fleet/members` 中消失。
+- 注册中心日志出现移除过期成员的日志。
 
-## 5. 丢包与延迟验收
+### 5.3 重新注册
 
-终端 1：启动注册表
+重新启动 `uav_01`：
+
+```bash
+cd ~/UAV_USV
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 run uav_usv_networking mock_fleet_member --ros-args \
+  -p vehicle_id:=uav_01 \
+  -p vehicle_type:=uav
+```
+
+期望结果：
+
+- `uav_01` 再次注册成功。
+- `/fleet/members` 中重新出现 `uav_01`。
+- `uav_01.online` 恢复为 `true`。
+
+## 6. 重复 ID 拒绝验收
+
+这是当前方案最关键的验收项。
+
+目标是验证：
+
+- 同一个 `vehicle_id` 同时只允许一个存活实例注册成功。
+- 第二个重复实例会在注册阶段被拒绝。
+- 被拒绝的实例不会开始发布心跳。
+
+终端 1：启动注册中心
 
 ```bash
 cd ~/UAV_USV
@@ -196,7 +209,74 @@ source install/setup.bash
 ros2 run uav_usv_networking fleet_registry
 ```
 
-终端 2：启动一个带异常参数的成员
+终端 2：启动第一个 `usv_01`
+
+```bash
+cd ~/UAV_USV
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 run uav_usv_networking mock_fleet_member --ros-args \
+  -p vehicle_id:=usv_01 \
+  -p vehicle_type:=usv
+```
+
+终端 3：再次启动第二个 `usv_01`
+
+```bash
+cd ~/UAV_USV
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 run uav_usv_networking mock_fleet_member --ros-args \
+  -p vehicle_id:=usv_01 \
+  -p vehicle_type:=usv
+```
+
+期望结果：
+
+- 第一个 `usv_01` 日志显示注册成功，并开始发布心跳。
+- 第二个 `usv_01` 日志显示注册被拒绝。
+- 注册中心日志显示重复 ID 被拒绝，而不是被接受覆盖。
+- `/fleet/members` 中始终只保留一个 `usv_01`。
+
+建议重点观察的日志样式：
+
+```text
+registered fleet member usv_01 (...)
+rejected duplicate fleet member id: usv_01 (...)
+register rejected for usv_01: vehicle_id already owned by another live instance
+```
+
+## 7. 未注册心跳拦截验收
+
+这一项是逻辑验收，目的是确认注册中心不会接受未注册实例的心跳。
+
+由于当前 `mock_fleet_member` 已经实现为“注册成功后才发心跳”，正常情况下不会出现未注册心跳。
+
+因此这里的验收标准是：
+
+- 重复 ID 的第二个成员在注册失败后，不会进入正常发心跳状态。
+- 注册中心不会把重复实例覆盖成当前活动成员。
+
+如果需要更严格地做白盒测试，可以后续单独写一个绕过注册服务的测试节点，直接向 `/fleet/heartbeats` 发消息，验证注册中心会打印：
+
+```text
+ignored heartbeat from unregistered member ...
+```
+
+## 8. 异常网络参数验收
+
+当前 `mock_fleet_member` 还支持模拟丢包和固定延迟。
+
+终端 1：启动注册中心
+
+```bash
+cd ~/UAV_USV
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 run uav_usv_networking fleet_registry
+```
+
+终端 2：启动带异常参数的成员
 
 ```bash
 cd ~/UAV_USV
@@ -210,7 +290,7 @@ ros2 run uav_usv_networking mock_fleet_member --ros-args \
   -p delay_ms:=300
 ```
 
-终端 3：观察心跳
+终端 3：观察心跳频率
 
 ```bash
 cd ~/UAV_USV
@@ -221,51 +301,50 @@ ros2 topic hz /fleet/heartbeats
 
 期望结果：
 
-- 实际心跳频率低于理论 `2 Hz`。
-- 如果 `drop_rate` 较高，成员可能短暂被标记离线后又恢复。
-- `delay_ms` 增大后，心跳时间表现会更滞后。
+- 心跳频率低于理论 `2 Hz`。
+- 如果丢包比例较高，成员可能短暂离线再恢复。
+- 固定延迟增大后，成员状态更新会更滞后。
 
-## 6. 通过标准
 
-满足以下条件即可认为成员 D 的任务通过验收：
 
-1. `phase1_fleet_demo.launch.py` 能正常启动。
-2. `/fleet/heartbeats` 有稳定数据。
-3. `/fleet/members` 中能看到 4 个成员。
-4. 停止单个成员后，约 3 秒显示离线。
-5. 恢复成员后，能重新显示在线。
-6. 长时间停止后，成员会被从列表中移除。
+## 9. 常见问题
 
-## 7. 常见问题
-
-### 7.1 没有 `/fleet/heartbeats`
+### 9.1 看不到注册服务
 
 检查：
 
 ```bash
-ros2 pkg executables uav_usv_networking
 ros2 node list
-ros2 topic list
+ros2 service list | grep /fleet/
 ```
 
-### 7.2 没有 `/fleet/members`
+如果没有 `/fleet/register_member`，说明 `fleet_registry` 没有正常启动。
 
-检查：
+### 9.2 成员没有开始发心跳
 
-```bash
-ros2 topic info /fleet/heartbeats
-ros2 topic echo /fleet/heartbeats
-```
+检查成员节点日志。
 
-如果有心跳但没有成员列表，重点检查 `fleet_registry` 是否启动。
-
-### 7.3 启动时报消息类型不存在
-
-这通常表示公共接口还没有补上：
+如果日志里出现：
 
 ```text
-FleetMember.msg
-FleetMemberArray.msg
+register service /fleet/register_member is unavailable
 ```
 
-这不是成员 D 代码本身的逻辑错误，而是前置接口尚未完成。
+说明注册中心未启动或尚未就绪。
+
+如果日志里出现：
+
+```text
+register rejected for ...
+```
+
+说明该 `vehicle_id` 已被其他存活实例占用。
+
+### 9.3 `/fleet/members` 中成员不消失
+
+检查 `stale_remove_s` 参数。
+
+默认逻辑是：
+
+- 先在 `heartbeat_timeout_s` 后标为离线
+- 再在 `stale_remove_s` 后彻底移除

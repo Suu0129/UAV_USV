@@ -1,0 +1,5 @@
+string vehicle_id
+string instance_id
+---
+bool accepted
+string reason
