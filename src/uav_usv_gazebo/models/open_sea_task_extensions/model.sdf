@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <!--
+    开阔海域补充障碍物。所有物体均为 static 基础几何体，水面仍由
+    world 中唯一的 Unified_Sea_Surface 提供；这里不创建任何水面 visual。
+  -->
+  <model name="Open_Sea_Task_Extensions">
+    <static>true</static>
+
+    <!-- 西北开阔海域：两组低矮礁石，保留中间绕行通道。 -->
+    <link name="Sea_Rock_Group_06">
+      <pose>-105 255 0 0 0 0.25</pose>
+      <collision name="Sea_Rock_Group_06_A_collision"><pose>0 0 1.15 0.15 0.10 0.3</pose><geometry><box><size>9 6 3.2</size></box></geometry></collision>
+      <visual name="Sea_Rock_Group_06_A"><pose>0 0 1.15 0.15 0.10 0.3</pose><geometry><box><size>9 6 3.2</size></box></geometry><material><ambient>0.14 0.13 0.12 1</ambient><diffuse>0.31 0.28 0.24 1</diffuse></material></visual>
+      <collision name="Sea_Rock_Group_06_B_collision"><pose>10 5 0.78 -0.12 0.16 -0.45</pose><geometry><cylinder><radius>2.7</radius><length>2.5</length></cylinder></geometry></collision>
+      <visual name="Sea_Rock_Group_06_B"><pose>10 5 0.78 -0.12 0.16 -0.45</pose><geometry><cylinder><radius>2.7</radius><length>2.5</length></cylinder></geometry><material><ambient>0.17 0.15 0.13 1</ambient><diffuse>0.36 0.31 0.26 1</diffuse></material></visual>
+    </link>
+    <link name="Sea_Rock_Group_07">
+      <pose>155 265 0 0 0 -0.35</pose>
+      <collision name="Sea_Rock_Group_07_A_collision"><pose>0 0 1.0 0.12 -0.14 0.6</pose><geometry><box><size>8 5 3.0</size></box></geometry></collision>
+      <visual name="Sea_Rock_Group_07_A"><pose>0 0 1.0 0.12 -0.14 0.6</pose><geometry><box><size>8 5 3.0</size></box></geometry><material><ambient>0.15 0.14 0.13 1</ambient><diffuse>0.33 0.30 0.26 1</diffuse></material></visual>
+      <collision name="Sea_Rock_Group_07_B_collision"><pose>-8 4 0.70 -0.18 0.10 -0.2</pose><geometry><sphere><radius>2.2</radius></sphere></geometry></collision>
+      <visual name="Sea_Rock_Group_07_B"><pose>-8 4 0.70 -0.18 0.10 -0.2</pose><geometry><sphere><radius>2.2</radius></sphere></geometry><material><ambient>0.18 0.16 0.14 1</ambient><diffuse>0.38 0.34 0.29 1</diffuse></material></visual>
+    </link>
+
+    <!-- 南侧绕障区：三只醒目浮桶。 -->
+    <link name="Floating_Barrels_Open_Water">
+      <collision name="Floating_Barrel_06_collision"><pose>-85 -265 0.62 0.05 0.08 0.2</pose><geometry><cylinder><radius>0.62</radius><length>1.25</length></cylinder></geometry></collision>
+      <visual name="Floating_Barrel_06"><pose>-85 -265 0.62 0.05 0.08 0.2</pose><geometry><cylinder><radius>0.62</radius><length>1.25</length></cylinder></geometry><material><ambient>0.58 0.02 0.01 1</ambient><diffuse>0.94 0.05 0.02 1</diffuse></material></visual>
+      <collision name="Floating_Barrel_07_collision"><pose>95 -245 0.60 -0.04 0.06 -0.45</pose><geometry><cylinder><radius>0.60</radius><length>1.22</length></cylinder></geometry></collision>
+      <visual name="Floating_Barrel_07"><pose>95 -245 0.60 -0.04 0.06 -0.45</pose><geometry><cylinder><radius>0.60</radius><length>1.22</length></cylinder></geometry><material><ambient>0.70 0.38 0.01 1</ambient><diffuse>1 0.68 0.03 1</diffuse></material></visual>
+      <collision name="Floating_Barrel_08_collision"><pose>230 -210 0.60 0.06 -0.04 0.65</pose><geometry><cylinder><radius>0.58</radius><length>1.20</length></cylinder></geometry></collision>
+      <visual name="Floating_Barrel_08"><pose>230 -210 0.60 0.06 -0.04 0.65</pose><geometry><cylinder><radius>0.58</radius><length>1.20</length></cylinder></geometry><material><ambient>0.68 0.16 0.01 1</ambient><diffuse>0.96 0.31 0.02 1</diffuse></material></visual>
+    </link>
+
+    <!-- 东侧漂浮货箱和浮木，间距大于 USV 船宽。 -->
+    <link name="Floating_Cargo_And_Driftwood">
+      <collision name="Floating_Box_04_collision"><pose>95 115 0.45 0.06 -0.05 0.35</pose><geometry><box><size>3.2 2.4 0.86</size></box></geometry></collision>
+      <visual name="Floating_Box_04"><pose>95 115 0.45 0.06 -0.05 0.35</pose><geometry><box><size>3.2 2.4 0.86</size></box></geometry><material><ambient>0.30 0.15 0.04 1</ambient><diffuse>0.58 0.30 0.08 1</diffuse></material></visual>
+      <collision name="Floating_Box_05_collision"><pose>245 70 0.43 -0.05 0.04 -0.55</pose><geometry><box><size>3.0 2.2 0.82</size></box></geometry></collision>
+      <visual name="Floating_Box_05"><pose>245 70 0.43 -0.05 0.04 -0.55</pose><geometry><box><size>3.0 2.2 0.82</size></box></geometry><material><ambient>0.22 0.23 0.22 1</ambient><diffuse>0.42 0.44 0.42 1</diffuse></material></visual>
+      <collision name="Floating_Log_03_collision"><pose>175 145 0.34 0 1.5708 0.25</pose><geometry><cylinder><radius>0.34</radius><length>5.5</length></cylinder></geometry></collision>
+      <visual name="Floating_Log_03"><pose>175 145 0.34 0 1.5708 0.25</pose><geometry><cylinder><radius>0.34</radius><length>5.5</length></cylinder></geometry><material><ambient>0.22 0.08 0.02 1</ambient><diffuse>0.45 0.19 0.04 1</diffuse></material></visual>
+      <collision name="Floating_Log_04_collision"><pose>-185 80 0.34 0 1.5708 -0.55</pose><geometry><cylinder><radius>0.32</radius><length>4.8</length></cylinder></geometry></collision>
+      <visual name="Floating_Log_04"><pose>-185 80 0.34 0 1.5708 -0.55</pose><geometry><cylinder><radius>0.32</radius><length>4.8</length></cylinder></geometry><material><ambient>0.25 0.10 0.025 1</ambient><diffuse>0.48 0.22 0.05 1</diffuse></material></visual>
+    </link>
+  </model>
+</sdf>

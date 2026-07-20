@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="Mission_Points">
+    <static>true</static>
+    <link name="mission_markers">
+      <!-- 水面为 z=0.12，水上任务圆盘略高于水面，避免被不透明水材质遮挡。 -->
+      <visual name="USV_Start_Point"><pose>-120 -250 0.19 0 0 0</pose><geometry><cylinder><radius>10</radius><length>0.12</length></cylinder></geometry><material><ambient>0.01 0.55 0.08 0.58</ambient><diffuse>0.03 0.92 0.14 0.58</diffuse><emissive>0.01 0.16 0.03 1</emissive></material></visual>
+      <visual name="UAV_Start_Point"><pose>-75 -215 14.68 0 0 0</pose><geometry><cylinder><radius>6</radius><length>0.10</length></cylinder></geometry><material><ambient>0.02 0.20 0.72 0.55</ambient><diffuse>0.04 0.42 1 0.55</diffuse><emissive>0.01 0.08 0.28 1</emissive></material></visual>
+      <visual name="Target_Escape_Point"><pose>300 150 0.19 0 0 0</pose><geometry><cylinder><radius>13</radius><length>0.12</length></cylinder></geometry><material><ambient>0.68 0.01 0.01 0.52</ambient><diffuse>1 0.03 0.02 0.52</diffuse><emissive>0.20 0.01 0.01 1</emissive></material></visual>
+      <visual name="Capture_Zone"><pose>400 340 0.18 0 0 0</pose><geometry><cylinder><radius>26</radius><length>0.10</length></cylinder></geometry><material><ambient>0.72 0.46 0.01 0.38</ambient><diffuse>1 0.74 0.03 0.38</diffuse><emissive>0.18 0.10 0.01 1</emissive></material></visual>
+    </link>
+  </model>
+</sdf>

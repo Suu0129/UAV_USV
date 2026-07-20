@@ -1,0 +1,384 @@
+<sdf version='1.10'>
+  <world name='default'>
+    <plugin
+      filename='gz-sim-physics-system'
+      name='gz::sim::systems::Physics'/>
+    <plugin
+      filename='gz-sim-user-commands-system'
+      name='gz::sim::systems::UserCommands'/>
+    <plugin
+      filename='gz-sim-scene-broadcaster-system'
+      name='gz::sim::systems::SceneBroadcaster'/>
+    <plugin
+      filename='gz-sim-contact-system'
+      name='gz::sim::systems::Contact'/>
+    <plugin
+      filename='gz-sim-imu-system'
+      name='gz::sim::systems::Imu'/>
+    <plugin
+      filename='gz-sim-air-pressure-system'
+      name='gz::sim::systems::AirPressure'/>
+    <plugin
+      filename='gz-sim-air-speed-system'
+      name='gz::sim::systems::AirSpeed'/>
+    <plugin
+      filename='gz-sim-apply-link-wrench-system'
+      name='gz::sim::systems::ApplyLinkWrench'/>
+    <plugin
+      filename='gz-sim-navsat-system'
+      name='gz::sim::systems::NavSat'/>
+    <plugin
+      filename='gz-sim-magnetometer-system'
+      name='gz::sim::systems::Magnetometer'/>
+    <plugin
+      filename='gz-sim-sensors-system'
+      name='gz::sim::systems::Sensors'>
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <physics type='ode'>
+      <max_step_size>0.0040000000000000001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+    <gravity>0 0 -9.8000000000000007</gravity>
+    <magnetic_field>6.0000000000000002e-06 2.3e-05 -4.1999999999999998e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <scene>
+      <grid>false</grid>
+      <ambient>0.400000006 0.400000006 0.400000006 1</ambient>
+      <background>0.699999988 0.699999988 0.699999988 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>47.397971057728974</latitude_deg>
+      <longitude_deg>8.5461637398001464</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+    <!--
+      Catalina 的烘焙海色已在陆地裁切纹理中变为透明，只保留卫星陆地。
+      场景仍只有这一个海面 visual；低密度网格由 ShaderParam 施加三组低幅
+      Gerstner 波，既能在斜视角看到起伏，也不会产生第二层水面或水面碰撞。
+    -->
+    <model name='Unified_Sea_Surface'>
+      <static>true</static>
+      <link name='unified_sea_link'>
+        <visual name='unified_sea_visual'>
+          <cast_shadows>false</cast_shadows>
+          <visibility_flags>0x02</visibility_flags>
+          <transparency>0.08</transparency>
+          <pose>0 0 0.12 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://waves/meshes/mesh.dae</uri>
+              <scale>2.4 2.0 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.012 0.075 0.105 0.90</ambient>
+            <diffuse>0.018 0.22 0.29 0.90</diffuse>
+            <specular>0.34 0.42 0.46 1</specular>
+            <emissive>0 0 0 1</emissive>
+            <pbr>
+              <metal>
+                <metalness>0</metalness>
+                <roughness>0.31</roughness>
+                <normal_map>model://waves/materials/textures/wave_normals.dds</normal_map>
+              </metal>
+            </pbr>
+          </material>
+          <plugin filename="gz-sim-shader-param-system" name="gz::sim::systems::ShaderParam">
+            <shader language="glsl">
+              <vertex>model://waves/materials/programs/GerstnerWaves_vs_330.glsl</vertex>
+              <fragment>model://waves/materials/programs/GerstnerWaves_fs_330.glsl</fragment>
+            </shader>
+            <shader language="metal">
+              <vertex>model://waves/materials/programs/GerstnerWaves_vs.metal</vertex>
+              <fragment>model://waves/materials/programs/GerstnerWaves_fs.metal</fragment>
+            </shader>
+            <!-- 小幅、长波长的海湾波浪：明显可见但不做风暴效果。 -->
+            <param><shader>vertex</shader><name>Nwaves</name><type>int</type><value>3</value></param>
+            <param><shader>vertex</shader><name>rescale</name><type>float</type><value>0.5</value></param>
+            <!-- 增强为湖湾尺度的三组长短波：提高可见度但保持低幅，不影响 USV。 -->
+            <param><shader>vertex</shader><name>bumpScale</name><type>float_array</type><value>42 36</value></param>
+            <param><shader>vertex</shader><name>bumpSpeed</name><type>float_array</type><value>0.018 0.010</value></param>
+            <param><shader>vertex</shader><name>amplitude</name><type>float_array</type><value>0.28 0.16 0.10</value></param>
+            <param><shader>vertex</shader><name>wavenumber</name><type>float_array</type><value>0.018 0.042 0.072</value></param>
+            <param><shader>vertex</shader><name>omega</name><type>float_array</type><value>0.32 0.60 0.90</value></param>
+            <param><shader>vertex</shader><name>dir0</name><type>float_array</type><value>-1.0 0.15</value></param>
+            <param><shader>vertex</shader><name>dir1</name><type>float_array</type><value>-0.55 0.84</value></param>
+            <param><shader>vertex</shader><name>dir2</name><type>float_array</type><value>0.72 0.69</value></param>
+            <param><shader>vertex</shader><name>steepness</name><type>float_array</type><value>0.55 0.35 0.25</value></param>
+            <param><shader>vertex</shader><name>tau</name><type>float</type><value>2.0</value></param>
+            <param><shader>vertex</shader><name>camera_position_object_space</name></param>
+            <param><shader>vertex</shader><name>worldviewproj_matrix</name></param>
+            <param><shader>vertex</shader><name>t</name><value>TIME</value></param>
+            <param><shader>fragment</shader><name>hdrMultiplier</name><type>float</type><value>0.21</value></param>
+            <param><shader>fragment</shader><name>fresnelPower</name><type>float</type><value>4.5</value></param>
+            <param><shader>fragment</shader><name>shallowColor</name><type>float_array</type><value>0.018 0.22 0.29 0.90</value></param>
+            <param><shader>fragment</shader><name>deepColor</name><type>float_array</type><value>0.008 0.055 0.085 0.94</value></param>
+            <param><shader>fragment</shader><name>cubeMap</name><type>texture_cube</type><value>model://waves/materials/textures/skybox_lowres.dds</value><arg>1</arg></param>
+            <param><shader>fragment</shader><name>bumpMap</name><type>texture</type><value>model://waves/materials/textures/wave_normals.dds</value></param>
+          </plugin>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+      <pose>0 0 0 0 0 0</pose>
+    </model>
+<!-- Catalina 岛屿地形，保持模型中心位于世界原点 -->
+<include>
+  <uri>model://catalina_island</uri>
+  <name>catalina_island_terrain</name>
+  <pose>0 0 0 0 0 0</pose>
+</include>
+    <!-- 分段海域边界、山岸无人机平台和通信基站。 -->
+    <include>
+      <uri>model://shore_collision_boundary</uri>
+      <name>Shore_Collision_Boundary</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://mountain_drone_platform</uri>
+      <name>Drone_Command_Platform_3F</name>
+      <pose>-75 -215 0 0 0 0.559</pose>
+    </include>
+    <include>
+      <uri>model://mountain_shore_command_base</uri>
+      <name>Shore_Command_Base</name>
+      <pose>-35 -190 17.5 0 0 0.559</pose>
+    </include>
+
+    <!-- 海面追捕障碍物和任务点；均不修改现有 GUI。 -->
+    <include>
+      <uri>model://sea_task_obstacles</uri>
+      <name>Sea_Task_Obstacles</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://sea_mission_points</uri>
+      <name>Mission_Points</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+    <!--
+      新增 USV 避障、追捕路线与感知识别元素。三个模型内部使用世界尺度坐标，
+      均为 static，且不创建任何额外海面 visual。
+    -->
+    <include>
+      <uri>model://usv_avoidance_obstacles</uri>
+      <name>USV_Avoidance_Obstacles</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://pursuit_task_elements</uri>
+      <name>Pursuit_Task_Elements</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://sea_beacons</uri>
+      <name>Sea_Beacons</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+    <!-- 开阔海面补充障碍：不新增水面，只增加低面数可碰撞任务物体。 -->
+    <include>
+      <uri>model://open_sea_task_extensions</uri>
+      <name>Open_Sea_Task_Extensions</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://shore_helipad</uri>
+      <name>shore_helipad</name>
+      <pose>-16 0 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://medium_buoy</uri>
+      <name>medium_buoy_west_channel</name>
+      <pose>-42 44 0 0 0 0.25</pose>
+    </include>
+    <include>
+      <uri>model://medium_buoy</uri>
+      <name>medium_buoy_south_channel</name>
+      <pose>34 -56 0 0 0 -0.35</pose>
+    </include>
+    <include>
+      <uri>model://medium_buoy</uri>
+      <name>medium_buoy_east_channel</name>
+      <pose>78 28 0 0 0 0.7</pose>
+    </include>
+    <model name='navigation_lighthouse'>
+      <static>true</static>
+      <pose>35 18 0 0 0 0</pose>
+      <link name='lighthouse_link'>
+        <collision name='base_collision'>
+          <pose>0 0 0.3 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>2.2</radius>
+              <length>0.6</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name='base_visual'>
+          <pose>0 0 0.3 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>2.2</radius>
+              <length>0.6</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.12 0.12 0.12 1</ambient>
+            <diffuse>0.18 0.18 0.16 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <collision name='tower_collision'>
+          <pose>0 0 4.4 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.85</radius>
+              <length>8.2</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name='tower_white_visual'>
+          <pose>0 0 4.4 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.85</radius>
+              <length>8.2</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.85 0.83 0.76 1</ambient>
+            <diffuse>0.95 0.93 0.84 1</diffuse>
+            <specular>0.2 0.2 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name='red_band_lower_visual'>
+          <pose>0 0 2.7 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.88</radius>
+              <length>0.65</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.55 0.04 0.03 1</ambient>
+            <diffuse>0.85 0.06 0.04 1</diffuse>
+            <specular>0.15 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name='red_band_upper_visual'>
+          <pose>0 0 5.8 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.88</radius>
+              <length>0.65</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.55 0.04 0.03 1</ambient>
+            <diffuse>0.85 0.06 0.04 1</diffuse>
+            <specular>0.15 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name='lantern_room_visual'>
+          <pose>0 0 8.8 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>1.05</radius>
+              <length>0.9</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.95 0.82 0.32 0.85</ambient>
+            <diffuse>1 0.88 0.4 0.85</diffuse>
+            <specular>1 0.95 0.7 1</specular>
+          </material>
+        </visual>
+        <visual name='roof_visual'>
+          <pose>0 0 9.55 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>1.2</radius>
+              <length>0.45</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.45 0.02 0.02 1</ambient>
+            <diffuse>0.7 0.03 0.03 1</diffuse>
+            <specular>0.18 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <light name='beacon_light' type='point'>
+          <pose>0 0 8.95 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <intensity>3</intensity>
+          <diffuse>1 0.86 0.35 1</diffuse>
+          <specular>1 0.9 0.55 1</specular>
+          <attenuation>
+            <range>80</range>
+            <constant>0.6</constant>
+            <linear>0.02</linear>
+            <quadratic>0.001</quadratic>
+          </attenuation>
+        </light>
+      </link>
+    </model>
+    <include>
+      <uri>model://fleet_boat_blue</uri>
+      <name>landing_boat_02</name>
+      <pose>-18 15 0.58 0 0 0.15</pose>
+    </include>
+    <include>
+      <uri>model://fleet_boat_orange</uri>
+      <name>landing_boat_03</name>
+      <pose>-22 -16 0.58 0 0 -0.12</pose>
+    </include>
+    <include>
+      <uri>model://fleet_uav_blue</uri>
+      <name>fleet_uav_02</name>
+      <pose>-18 15 9.5 0 0 0.2</pose>
+    </include>
+    <include>
+      <uri>model://fleet_uav_orange</uri>
+      <name>fleet_uav_03</name>
+      <pose>-22 -16 10.5 0 0 -0.2</pose>
+    </include>
+    <light name='directionallight' type='directional'>
+      <pose>3.6650413048508694 0.062467871162392719 2 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>0 0 -1</direction>
+      <diffuse>0.800000012 0.800000012 0.800000012 1</diffuse>
+      <specular>0.200000003 0.200000003 0.200000003 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <linear>0.01</linear>
+        <constant>0.90000000000000002</constant>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+  </world>
+</sdf>

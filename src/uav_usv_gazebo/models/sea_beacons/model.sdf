@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="Sea_Beacons">
+    <static>true</static>
+    <!-- 雷达反射杆与低亮度航道信标，全部采用基础几何体。 -->
+    <link name="Radar_Reflector_01">
+      <pose>-205 -205 0 0 0 0.25</pose>
+      <collision name="Radar_Reflector_01_pole_collision"><pose>0 0 1.85 0 0 0</pose><geometry><cylinder><radius>0.13</radius><length>3.5</length></cylinder></geometry></collision>
+      <visual name="Radar_Reflector_01_pole_visual"><pose>0 0 1.85 0 0 0</pose><geometry><cylinder><radius>0.13</radius><length>3.5</length></cylinder></geometry><material><ambient>0.42 0.44 0.44 1</ambient><diffuse>0.78 0.80 0.80 1</diffuse><specular>0.65 0.68 0.70 1</specular><emissive>0 0 0 1</emissive></material></visual>
+      <collision name="Radar_Reflector_01_plate_a_collision"><pose>0 0 3.25 0 0 0.7854</pose><geometry><box><size>1.25 0.12 0.55</size></box></geometry></collision>
+      <visual name="Radar_Reflector_01_plate_a_visual"><pose>0 0 3.25 0 0 0.7854</pose><geometry><box><size>1.25 0.12 0.55</size></box></geometry><material><ambient>0.42 0.44 0.44 1</ambient><diffuse>0.78 0.80 0.80 1</diffuse><specular>0.65 0.68 0.70 1</specular><emissive>0 0 0 1</emissive></material></visual>
+      <collision name="Radar_Reflector_01_plate_b_collision"><pose>0 0 3.25 0 0 -0.7854</pose><geometry><box><size>1.25 0.12 0.55</size></box></geometry></collision>
+      <visual name="Radar_Reflector_01_plate_b_visual"><pose>0 0 3.25 0 0 -0.7854</pose><geometry><box><size>1.25 0.12 0.55</size></box></geometry><material><ambient>0.42 0.44 0.44 1</ambient><diffuse>0.78 0.80 0.80 1</diffuse><specular>0.65 0.68 0.70 1</specular><emissive>0 0 0 1</emissive></material></visual>
+    </link>
+    <link name="Radar_Reflector_02">
+      <pose>330 220 0 0 0 -0.4</pose>
+      <collision name="Radar_Reflector_02_pole_collision"><pose>0 0 1.85 0 0 0</pose><geometry><cylinder><radius>0.13</radius><length>3.5</length></cylinder></geometry></collision>
+      <visual name="Radar_Reflector_02_pole_visual"><pose>0 0 1.85 0 0 0</pose><geometry><cylinder><radius>0.13</radius><length>3.5</length></cylinder></geometry><material><ambient>0.42 0.44 0.44 1</ambient><diffuse>0.78 0.80 0.80 1</diffuse><specular>0.65 0.68 0.70 1</specular><emissive>0 0 0 1</emissive></material></visual>
+      <collision name="Radar_Reflector_02_plate_a_collision"><pose>0 0 3.25 0 0 0.7854</pose><geometry><box><size>1.25 0.12 0.55</size></box></geometry></collision>
+      <visual name="Radar_Reflector_02_plate_a_visual"><pose>0 0 3.25 0 0 0.7854</pose><geometry><box><size>1.25 0.12 0.55</size></box></geometry><material><ambient>0.42 0.44 0.44 1</ambient><diffuse>0.78 0.80 0.80 1</diffuse><specular>0.65 0.68 0.70 1</specular><emissive>0 0 0 1</emissive></material></visual>
+      <collision name="Radar_Reflector_02_plate_b_collision"><pose>0 0 3.25 0 0 -0.7854</pose><geometry><box><size>1.25 0.12 0.55</size></box></geometry></collision>
+      <visual name="Radar_Reflector_02_plate_b_visual"><pose>0 0 3.25 0 0 -0.7854</pose><geometry><box><size>1.25 0.12 0.55</size></box></geometry><material><ambient>0.42 0.44 0.44 1</ambient><diffuse>0.78 0.80 0.80 1</diffuse><specular>0.65 0.68 0.70 1</specular><emissive>0 0 0 1</emissive></material></visual>
+    </link>
+    <link name="Beacon_Light_01">
+      <pose>-195 -225 0 0 0 0</pose>
+      <collision name="Beacon_Light_01_base_collision"><pose>0 0 0.62 0 0 0</pose><geometry><cylinder><radius>0.52</radius><length>1.20</length></cylinder></geometry></collision>
+      <visual name="Beacon_Light_01_base_visual"><pose>0 0 0.62 0 0 0</pose><geometry><cylinder><radius>0.52</radius><length>1.20</length></cylinder></geometry><material><ambient>0.12 0.13 0.13 1</ambient><diffuse>0.25 0.27 0.27 1</diffuse><specular>0.30 0.32 0.32 1</specular><emissive>0 0 0 1</emissive></material></visual>
+      <collision name="Beacon_Light_01_mast_collision"><pose>0 0 1.65 0 0 0</pose><geometry><cylinder><radius>0.10</radius><length>1.65</length></cylinder></geometry></collision>
+      <visual name="Beacon_Light_01_mast_visual"><pose>0 0 1.65 0 0 0</pose><geometry><cylinder><radius>0.10</radius><length>1.65</length></cylinder></geometry><material><ambient>0.42 0.44 0.44 1</ambient><diffuse>0.78 0.80 0.80 1</diffuse><specular>0.65 0.68 0.70 1</specular><emissive>0 0 0 1</emissive></material></visual>
+      <collision name="Beacon_Light_01_lamp_collision"><pose>0 0 2.55 0 0 0</pose><geometry><sphere><radius>0.28</radius></sphere></geometry></collision>
+      <visual name="Beacon_Light_01_lamp_visual"><pose>0 0 2.55 0 0 0</pose><geometry><sphere><radius>0.28</radius></sphere></geometry><material><ambient>0.01 0.42 0.06 1</ambient><diffuse>0.04 0.95 0.16 1</diffuse><specular>0.45 0.45 0.40 1</specular><emissive>0.04 0.95 0.16 1</emissive></material></visual>
+      <light name="Beacon_Light_01_light" type="point">
+        <pose>0 0 2.62 0 0 0</pose><cast_shadows>false</cast_shadows><intensity>1.2</intensity>
+        <diffuse>0.10 0.85 0.20 1</diffuse><specular>0.10 0.85 0.20 1</specular>
+        <attenuation><range>28</range><constant>0.85</constant><linear>0.045</linear><quadratic>0.003</quadratic></attenuation>
+      </light>
+    </link>
+    <link name="Beacon_Light_02">
+      <!-- 黄色信标位于围捕圈西侧入口，提示目标由逃逸路线进入 Capture_Zone。 -->
+      <pose>348 340 0 0 0 0</pose>
+      <collision name="Beacon_Light_02_base_collision"><pose>0 0 0.62 0 0 0</pose><geometry><cylinder><radius>0.52</radius><length>1.20</length></cylinder></geometry></collision>
+      <visual name="Beacon_Light_02_base_visual"><pose>0 0 0.62 0 0 0</pose><geometry><cylinder><radius>0.52</radius><length>1.20</length></cylinder></geometry><material><ambient>0.12 0.13 0.13 1</ambient><diffuse>0.25 0.27 0.27 1</diffuse><specular>0.30 0.32 0.32 1</specular><emissive>0 0 0 1</emissive></material></visual>
+      <collision name="Beacon_Light_02_mast_collision"><pose>0 0 1.65 0 0 0</pose><geometry><cylinder><radius>0.10</radius><length>1.65</length></cylinder></geometry></collision>
+      <visual name="Beacon_Light_02_mast_visual"><pose>0 0 1.65 0 0 0</pose><geometry><cylinder><radius>0.10</radius><length>1.65</length></cylinder></geometry><material><ambient>0.42 0.44 0.44 1</ambient><diffuse>0.78 0.80 0.80 1</diffuse><specular>0.65 0.68 0.70 1</specular><emissive>0 0 0 1</emissive></material></visual>
+      <collision name="Beacon_Light_02_lamp_collision"><pose>0 0 2.55 0 0 0</pose><geometry><sphere><radius>0.28</radius></sphere></geometry></collision>
+      <visual name="Beacon_Light_02_lamp_visual"><pose>0 0 2.55 0 0 0</pose><geometry><sphere><radius>0.28</radius></sphere></geometry><material><ambient>0.58 0.34 0.01 1</ambient><diffuse>1.0 0.72 0.06 1</diffuse><specular>0.45 0.45 0.40 1</specular><emissive>1.0 0.72 0.06 1</emissive></material></visual>
+      <light name="Beacon_Light_02_light" type="point">
+        <pose>0 0 2.62 0 0 0</pose><cast_shadows>false</cast_shadows><intensity>1.2</intensity>
+        <diffuse>1.0 0.72 0.10 1</diffuse><specular>1.0 0.72 0.10 1</specular>
+        <attenuation><range>28</range><constant>0.85</constant><linear>0.045</linear><quadratic>0.003</quadratic></attenuation>
+      </light>
+    </link>
+    <link name="Beacon_Light_03">
+      <pose>-335 150 0 0 0 0</pose>
+      <collision name="Beacon_Light_03_base_collision"><pose>0 0 0.62 0 0 0</pose><geometry><cylinder><radius>0.52</radius><length>1.20</length></cylinder></geometry></collision>
+      <visual name="Beacon_Light_03_base_visual"><pose>0 0 0.62 0 0 0</pose><geometry><cylinder><radius>0.52</radius><length>1.20</length></cylinder></geometry><material><ambient>0.12 0.13 0.13 1</ambient><diffuse>0.25 0.27 0.27 1</diffuse><specular>0.30 0.32 0.32 1</specular><emissive>0 0 0 1</emissive></material></visual>
+      <collision name="Beacon_Light_03_mast_collision"><pose>0 0 1.65 0 0 0</pose><geometry><cylinder><radius>0.10</radius><length>1.65</length></cylinder></geometry></collision>
+      <visual name="Beacon_Light_03_mast_visual"><pose>0 0 1.65 0 0 0</pose><geometry><cylinder><radius>0.10</radius><length>1.65</length></cylinder></geometry><material><ambient>0.42 0.44 0.44 1</ambient><diffuse>0.78 0.80 0.80 1</diffuse><specular>0.65 0.68 0.70 1</specular><emissive>0 0 0 1</emissive></material></visual>
+      <collision name="Beacon_Light_03_lamp_collision"><pose>0 0 2.55 0 0 0</pose><geometry><sphere><radius>0.28</radius></sphere></geometry></collision>
+      <visual name="Beacon_Light_03_lamp_visual"><pose>0 0 2.55 0 0 0</pose><geometry><sphere><radius>0.28</radius></sphere></geometry><material><ambient>0.50 0.015 0.01 1</ambient><diffuse>0.95 0.04 0.02 1</diffuse><specular>0.45 0.45 0.40 1</specular><emissive>0.95 0.04 0.02 1</emissive></material></visual>
+      <light name="Beacon_Light_03_light" type="point">
+        <pose>0 0 2.62 0 0 0</pose><cast_shadows>false</cast_shadows><intensity>1.2</intensity>
+        <diffuse>0.95 0.08 0.04 1</diffuse><specular>0.95 0.08 0.04 1</specular>
+        <attenuation><range>28</range><constant>0.85</constant><linear>0.045</linear><quadratic>0.003</quadratic></attenuation>
+      </light>
+    </link>
+  </model>
+</sdf>
