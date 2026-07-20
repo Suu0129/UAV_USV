@@ -116,23 +116,7 @@ def generate_launch_description():
         'uav_03:uav:uav_03:-120:-120:9.9;'
         'uav_04:uav:uav_04:-120:-120:13.4'
     )
-    px4_dir = os.environ.get('PX4_DIR')
-    if px4_dir:
-        px4_models = os.path.join(
-            os.path.expanduser(px4_dir),
-            'Tools',
-            'simulation',
-            'gz',
-            'models',
-        )
-    else:
-        px4_models = os.path.join(
-            os.path.expanduser('~/PX4-Autopilot'),
-            'Tools',
-            'simulation',
-            'gz',
-            'models',
-        )
+    px4_models = '/home/dji/PX4-Autopilot/Tools/simulation/gz/models'
     gazebo_cmd = (
         'export GZ_SIM_RESOURCE_PATH="%s:${GZ_SIM_RESOURCE_PATH:-}"; '
         'export GZ_SIM_ARGS="-r --gui-config %s"; '
