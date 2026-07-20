@@ -6,7 +6,7 @@
 ## Catalina 湖湾追捕场景
 
 场景文件为 `worlds/catalina_pursuit.sdf`，包含 Catalina 地形、唯一
-`Unified_Sea_Surface`、Gerster 波浪、三层无人机平台、岸边基站、岸边碰撞边界、
+`Unified_Sea_Surface`、Gerstner 波浪、三层无人机平台、岸边基站、岸边碰撞边界、
 浮标、礁石、灯塔、无人艇避障物和任务点。模型与地形资源全部位于本包的
 `models/` 目录，启动时不依赖 `uav_usv_sim` 的资源路径。
 
