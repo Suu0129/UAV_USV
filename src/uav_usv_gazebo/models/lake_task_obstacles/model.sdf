@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="Lake_Task_Obstacles">
+    <static>true</static>
+
+    <!-- 分散礁石群：保持中央和东西两侧多条可通行路线。 -->
+    <include><uri>model://lake_reef_outcrop</uri><name>Rock_Group_01_A</name><pose>-180 -150 0 0 0 0.2</pose></include>
+    <include><uri>model://lake_reef_outcrop</uri><name>Rock_Group_01_B</name><pose>-169 -142 -0.25 0 0 -0.5</pose></include>
+    <include><uri>model://lake_reef_outcrop</uri><name>Rock_Group_01_C</name><pose>-191 -138 0.15 0 0 0.8</pose></include>
+    <include><uri>model://lake_reef_outcrop</uri><name>Rock_Group_02_A</name><pose>-80 80 0 0 0 1.1</pose></include>
+    <include><uri>model://lake_reef_outcrop</uri><name>Rock_Group_02_B</name><pose>-68 87 -0.35 0 0 -0.2</pose></include>
+    <include><uri>model://lake_reef_outcrop</uri><name>Rock_Group_02_C</name><pose>-91 91 0.1 0 0 0.5</pose></include>
+    <include><uri>model://lake_reef_outcrop</uri><name>Rock_Group_03_A</name><pose>78 -250 0.05 0 0 0.4</pose></include>
+    <include><uri>model://lake_reef_outcrop</uri><name>Rock_Group_03_B</name><pose>90 -241 -0.2 0 0 -0.7</pose></include>
+    <include><uri>model://lake_reef_outcrop</uri><name>Rock_Group_03_C</name><pose>68 -238 0.2 0 0 1.0</pose></include>
+
+    <!-- 独立灯塔及礁石底座。 -->
+    <include><uri>model://lake_lighthouse</uri><name>Lake_Lighthouse</name><pose>70 160 0 0 0 0</pose></include>
+
+    <!-- 危险区和航道边界浮标。 -->
+    <include><uri>model://lake_marker_buoy_red</uri><name>Navigation_Buoy_Red_01</name><pose>-200 -100 0 0 0 0</pose></include>
+    <include><uri>model://lake_marker_buoy_red</uri><name>Navigation_Buoy_Red_02</name><pose>-150 -250 0 0 0 0</pose></include>
+    <include><uri>model://lake_marker_buoy_red</uri><name>Navigation_Buoy_Red_03</name><pose>100 220 0 0 0 0</pose></include>
+    <include><uri>model://lake_marker_buoy_yellow</uri><name>Navigation_Buoy_Yellow_01</name><pose>-150 150 0 0 0 0</pose></include>
+    <include><uri>model://lake_marker_buoy_yellow</uri><name>Navigation_Buoy_Yellow_02</name><pose>120 -320 0 0 0 0</pose></include>
+    <include><uri>model://lake_marker_buoy_yellow</uri><name>Navigation_Buoy_Yellow_03</name><pose>130 -100 0 0 0 0</pose></include>
+    <include><uri>model://lake_marker_buoy_green</uri><name>Navigation_Buoy_Green_01</name><pose>-200 -180 0 0 0 0</pose></include>
+    <include><uri>model://lake_marker_buoy_green</uri><name>Navigation_Buoy_Green_02</name><pose>80 300 0 0 0 0</pose></include>
+
+    <!-- 45m 宽狭窄水道；前后各保留约 100m 转向空间。 -->
+    <include><uri>model://lake_marker_buoy_red</uri><name>Narrow_Channel_Port_01</name><pose>65 -105 0 0 0 0</pose></include>
+    <include><uri>model://lake_marker_buoy_red</uri><name>Narrow_Channel_Port_02</name><pose>65 -45 0 0 0 0</pose></include>
+    <include><uri>model://lake_marker_buoy_red</uri><name>Narrow_Channel_Port_03</name><pose>65 15 0 0 0 0</pose></include>
+    <include><uri>model://lake_marker_buoy_red</uri><name>Narrow_Channel_Port_04</name><pose>65 75 0 0 0 0</pose></include>
+    <include><uri>model://lake_marker_buoy_green</uri><name>Narrow_Channel_Starboard_01</name><pose>110 -105 0 0 0 0</pose></include>
+    <include><uri>model://lake_marker_buoy_green</uri><name>Narrow_Channel_Starboard_02</name><pose>110 -45 0 0 0 0</pose></include>
+    <include><uri>model://lake_marker_buoy_green</uri><name>Narrow_Channel_Starboard_03</name><pose>110 15 0 0 0 0</pose></include>
+    <include><uri>model://lake_marker_buoy_green</uri><name>Narrow_Channel_Starboard_04</name><pose>110 75 0 0 0 0</pose></include>
+
+    <!-- 废弃码头：复用带完整碰撞体的码头模型。 -->
+    <include><uri>model://marina_pier</uri><name>Abandoned_Dock_Obstacle</name><pose>-245 -120 0 0 0 -1.5708</pose></include>
+
+    <!-- 稀疏漂浮障碍物。 -->
+    <include><uri>model://lake_half_submerged_container</uri><name>Floating_Box_01</name><pose>-100 40 0 0 0 0.35</pose></include>
+    <include><uri>model://lake_half_submerged_container</uri><name>Floating_Box_02</name><pose>50 -210 0 0 0 -0.55</pose></include>
+    <include><uri>model://lake_floating_barrel_cluster</uri><name>Floating_Barrel_01</name><pose>-60 215 0 0 0 0.2</pose></include>
+    <include><uri>model://lake_floating_barrel_cluster</uri><name>Floating_Barrel_02</name><pose>100 -175 0 0 0 -0.4</pose></include>
+    <include><uri>model://lake_driftwood_cluster</uri><name>Floating_Log_01</name><pose>15 -105 0 0 0 0.8</pose></include>
+    <include><uri>model://lake_driftwood_cluster</uri><name>Floating_Log_02</name><pose>-150 35 0 0 0 -0.3</pose></include>
+  </model>
+</sdf>

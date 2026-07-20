@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <world name="sea_of_galilee_world">
+    <!-- 系统、物理和场景基础配置参考 uav_usv_sim/worlds/default.sdf。 -->
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-contact-system"
+            name="gz::sim::systems::Contact"/>
+    <plugin filename="gz-sim-imu-system"
+            name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-air-pressure-system"
+            name="gz::sim::systems::AirPressure"/>
+    <plugin filename="gz-sim-air-speed-system"
+            name="gz::sim::systems::AirSpeed"/>
+    <plugin filename="gz-sim-apply-link-wrench-system"
+            name="gz::sim::systems::ApplyLinkWrench"/>
+    <plugin filename="gz-sim-navsat-system"
+            name="gz::sim::systems::NavSat"/>
+    <plugin filename="gz-sim-magnetometer-system"
+            name="gz::sim::systems::Magnetometer"/>
+    <plugin filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-buoyancy-system"
+            name="gz::sim::systems::Buoyancy">
+      <uniform_fluid_density>1000</uniform_fluid_density>
+    </plugin>
+
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6.0e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+
+    <!-- 保留 sim 世界的网格、背景和阴影风格，只提高环境光使陆地更明亮。 -->
+    <scene>
+      <grid>false</grid>
+      <ambient>0.58 0.58 0.58 1</ambient>
+      <background>0.70 0.70 0.70 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>32.82</latitude_deg>
+      <longitude_deg>35.58</longitude_deg>
+      <elevation>-209</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+
+    <!-- 较亮的斜向太阳光，增强岸线、山脊和城市纹理的可读性。 -->
+    <light name="sun" type="directional">
+      <pose>0 0 800 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>1.0 0.98 0.92 1</diffuse>
+      <specular>0.35 0.35 0.32 1</specular>
+      <direction>-0.45 0.25 -0.86</direction>
+    </light>
+
+    <!-- 保持航拍地形的原始位置、比例、材质和卫星贴图。 -->
+    <include>
+      <uri>model://sea_of_galilee</uri>
+      <name>sea_of_galilee_terrain</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <!--
+      原 glTF 湖面高程经节点变换和 0.035 缩放后约为 -15.1m。
+      水面仅抬高约 0.1m 覆盖原贴图湖区，不移动或重塑原地图。
+    -->
+    <model name="galilee_central_water">
+      <static>true</static>
+      <pose>0 0 -15.0 0 0 0</pose>
+      <link name="water_link">
+        <visual name="deep_blue_water_visual">
+          <pose>0 0 -0.02 0 0 0</pose>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1050 760</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.00 0.12 0.24 0.72</ambient>
+            <diffuse>0.00 0.25 0.40 0.72</diffuse>
+            <specular>0.34 0.42 0.48 1</specular>
+          </material>
+        </visual>
+        <collision name="water_surface_collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1050 760</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+    </model>
+
+    <!-- 动态 Gerstner 波浪层，沿用当前 gazebo 包已有海面模型。 -->
+    <include>
+      <uri>model://lake_waves_large</uri>
+      <name>galilee_animated_waves</name>
+      <pose>0 0 -14.965 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

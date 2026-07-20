@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="lake_lighthouse">
+    <static>true</static>
+    <link name="lighthouse_link">
+      <!-- 浮力系统不支持 ellipsoid collision，使用圆柱近似避免运行期错误。 -->
+      <collision name="reef_base_collision"><pose>0 0 0.5 0 0 0</pose><geometry><cylinder><radius>10</radius><length>3</length></cylinder></geometry></collision>
+      <visual name="reef_base"><pose>0 0 0.35 0 0 0.15</pose><geometry><ellipsoid><radii>12 9 1.45</radii></ellipsoid></geometry><material><ambient>0.20 0.18 0.15 1</ambient><diffuse>0.37 0.33 0.27 1</diffuse></material></visual>
+      <collision name="tower_collision"><pose>0 0 10 0 0 0</pose><geometry><cylinder><radius>1.65</radius><length>18</length></cylinder></geometry></collision>
+      <visual name="white_tower"><pose>0 0 10 0 0 0</pose><geometry><cylinder><radius>1.7</radius><length>18</length></cylinder></geometry><material><ambient>0.80 0.80 0.75 1</ambient><diffuse>0.96 0.96 0.90 1</diffuse></material></visual>
+      <visual name="red_band_low"><pose>0 0 6.5 0 0 0</pose><geometry><cylinder><radius>1.74</radius><length>1.2</length></cylinder></geometry><material><ambient>0.55 0.02 0.02 1</ambient><diffuse>0.9 0.04 0.03 1</diffuse></material></visual>
+      <visual name="red_band_high"><pose>0 0 13.5 0 0 0</pose><geometry><cylinder><radius>1.74</radius><length>1.2</length></cylinder></geometry><material><ambient>0.55 0.02 0.02 1</ambient><diffuse>0.9 0.04 0.03 1</diffuse></material></visual>
+      <collision name="lamp_room_collision"><pose>0 0 19.6 0 0 0</pose><geometry><cylinder><radius>2.25</radius><length>1.7</length></cylinder></geometry></collision>
+      <visual name="lamp_room"><pose>0 0 19.6 0 0 0</pose><geometry><cylinder><radius>2.2</radius><length>1.65</length></cylinder></geometry><material><ambient>0.8 0.65 0.2 0.82</ambient><diffuse>1 0.86 0.32 0.82</diffuse><emissive>0.55 0.40 0.08 1</emissive></material></visual>
+      <visual name="roof"><pose>0 0 21 0 0 0</pose><geometry><cone><radius>2.7</radius><length>1.4</length></cone></geometry><material><ambient>0.42 0.02 0.02 1</ambient><diffuse>0.72 0.03 0.03 1</diffuse></material></visual>
+      <light name="lighthouse_beacon" type="point"><pose>0 0 19.7 0 0 0</pose><cast_shadows>false</cast_shadows><intensity>5</intensity><diffuse>1 0.88 0.42 1</diffuse><specular>1 0.92 0.65 1</specular><attenuation><range>240</range><constant>0.45</constant><linear>0.012</linear><quadratic>0.00025</quadratic></attenuation></light>
+    </link>
+  </model>
+</sdf>
