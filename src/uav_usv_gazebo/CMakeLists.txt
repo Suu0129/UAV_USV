@@ -37,10 +37,12 @@ endfunction()
 
 add_gz_system_plugin(BoatWaveFollower plugins/BoatWaveFollower.cc)
 add_gz_system_plugin(DroneDeckFollower plugins/DroneDeckFollower.cc)
+add_gz_system_plugin(VisualPoseFollower plugins/VisualPoseFollower.cc)
 
 install(TARGETS
   BoatWaveFollower
   DroneDeckFollower
+  VisualPoseFollower
   LIBRARY DESTINATION lib/${PROJECT_NAME}/plugins
 )
 
@@ -48,6 +50,7 @@ install(PROGRAMS
   tools/run_gz_world.sh
   tools/prepare_coastline.sh
   tools/build_coastline_assets.py
+  tools/prepare_fleet_mid360.py
   tools/sync_to_px4.sh
   DESTINATION lib/${PROJECT_NAME}
 )

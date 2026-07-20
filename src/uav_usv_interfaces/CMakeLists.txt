@@ -14,6 +14,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/AisContactArray.msg"
   "msg/TrackedObject.msg"
   "msg/TrackedObjectArray.msg"
+  "msg/AffiliatedDetection2D.msg"
+  "msg/AffiliatedDetection2DArray.msg"
   "msg/CollisionRisk.msg"
   "msg/ColregsDecision.msg"
   "msg/VehicleState.msg"
@@ -25,6 +27,10 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/FleetMemberArray.msg"
   "srv/RegisterFleetMember.srv"
   "srv/UnregisterFleetMember.srv"
+  "msg/CaptureState.msg"
+  "msg/CaptureAssignment.msg"
+  "msg/CaptureAssignmentArray.msg"
+  "msg/CaptureTargetStatus.msg"
   DEPENDENCIES
     builtin_interfaces
     geographic_msgs
