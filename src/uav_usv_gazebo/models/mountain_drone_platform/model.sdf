@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <!-- 三层山岸无人机指挥平台：所有承重结构均含碰撞体，黄色线与 H 标识仅作视觉标记。 -->
+  <model name="Drone_Command_Platform_3F">
+    <static>true</static>
+    <link name="platform_structure">
+      <!-- 第一层：岸边支撑、补给与停靠区 -->
+      <collision name="level_1_deck_collision"><pose>0 0 3.0 0 0 0</pose><geometry><box><size>36 28 0.8</size></box></geometry></collision>
+      <visual name="level_1_deck"><pose>0 0 3.0 0 0 0</pose><geometry><box><size>36 28 0.8</size></box></geometry><material><ambient>0.10 0.12 0.14 1</ambient><diffuse>0.20 0.24 0.28 1</diffuse><specular>0.55 0.58 0.62 1</specular></material></visual>
+      <collision name="level_1_column_nw_collision"><pose>-12 8 1.3 0 0 0</pose><geometry><cylinder><radius>0.8</radius><length>2.6</length></cylinder></geometry></collision>
+      <collision name="level_1_column_ne_collision"><pose>12 8 1.3 0 0 0</pose><geometry><cylinder><radius>0.8</radius><length>2.6</length></cylinder></geometry></collision>
+      <collision name="level_1_column_sw_collision"><pose>-12 -8 1.3 0 0 0</pose><geometry><cylinder><radius>0.8</radius><length>2.6</length></cylinder></geometry></collision>
+      <collision name="level_1_column_se_collision"><pose>12 -8 1.3 0 0 0</pose><geometry><cylinder><radius>0.8</radius><length>2.6</length></cylinder></geometry></collision>
+      <visual name="level_1_column_nw"><pose>-12 8 1.3 0 0 0</pose><geometry><cylinder><radius>0.8</radius><length>2.6</length></cylinder></geometry><material><ambient>0.20 0.21 0.22 1</ambient><diffuse>0.38 0.40 0.42 1</diffuse><specular>0.65 0.68 0.70 1</specular></material></visual>
+      <visual name="level_1_column_ne"><pose>12 8 1.3 0 0 0</pose><geometry><cylinder><radius>0.8</radius><length>2.6</length></cylinder></geometry><material><ambient>0.20 0.21 0.22 1</ambient><diffuse>0.38 0.40 0.42 1</diffuse><specular>0.65 0.68 0.70 1</specular></material></visual>
+      <visual name="level_1_column_sw"><pose>-12 -8 1.3 0 0 0</pose><geometry><cylinder><radius>0.8</radius><length>2.6</length></cylinder></geometry><material><ambient>0.20 0.21 0.22 1</ambient><diffuse>0.38 0.40 0.42 1</diffuse><specular>0.65 0.68 0.70 1</specular></material></visual>
+      <visual name="level_1_column_se"><pose>12 -8 1.3 0 0 0</pose><geometry><cylinder><radius>0.8</radius><length>2.6</length></cylinder></geometry><material><ambient>0.20 0.21 0.22 1</ambient><diffuse>0.38 0.40 0.42 1</diffuse><specular>0.65 0.68 0.70 1</specular></material></visual>
+      <collision name="shore_ramp_collision"><pose>-24 0 2.0 0 -0.08 0</pose><geometry><box><size>18 8 0.55</size></box></geometry></collision>
+      <visual name="shore_ramp"><pose>-24 0 2.0 0 -0.08 0</pose><geometry><box><size>18 8 0.55</size></box></geometry><material><ambient>0.16 0.17 0.18 1</ambient><diffuse>0.30 0.32 0.34 1</diffuse><specular>0.50 0.52 0.55 1</specular></material></visual>
+      <collision name="supply_box_01_collision"><pose>-9 -7 4.0 0 0 0.15</pose><geometry><box><size>3.5 2.4 1.6</size></box></geometry></collision>
+      <visual name="supply_box_01"><pose>-9 -7 4.0 0 0 0.15</pose><geometry><box><size>3.5 2.4 1.6</size></box></geometry><material><ambient>0.15 0.20 0.12 1</ambient><diffuse>0.28 0.38 0.22 1</diffuse></material></visual>
+      <collision name="supply_box_02_collision"><pose>-4 -7 3.8 0 0 -0.08</pose><geometry><box><size>3.0 2.0 1.2</size></box></geometry></collision>
+      <visual name="supply_box_02"><pose>-4 -7 3.8 0 0 -0.08</pose><geometry><box><size>3.0 2.0 1.2</size></box></geometry><material><ambient>0.22 0.17 0.06 1</ambient><diffuse>0.43 0.34 0.10 1</diffuse></material></visual>
+
+      <!-- 第二层：无人机准备区，三块小型停机坪、维修箱和楼梯 -->
+      <collision name="level_2_deck_collision"><pose>0 0 8.0 0 0 0</pose><geometry><box><size>40 32 0.8</size></box></geometry></collision>
+      <visual name="level_2_deck"><pose>0 0 8.0 0 0 0</pose><geometry><box><size>40 32 0.8</size></box></geometry><material><ambient>0.075 0.085 0.095 1</ambient><diffuse>0.14 0.16 0.18 1</diffuse><specular>0.55 0.58 0.62 1</specular></material></visual>
+      <collision name="mid_column_nw_collision"><pose>-13 9 5.5 0 0 0</pose><geometry><cylinder><radius>0.65</radius><length>4.2</length></cylinder></geometry></collision>
+      <collision name="mid_column_ne_collision"><pose>13 9 5.5 0 0 0</pose><geometry><cylinder><radius>0.65</radius><length>4.2</length></cylinder></geometry></collision>
+      <collision name="mid_column_sw_collision"><pose>-13 -9 5.5 0 0 0</pose><geometry><cylinder><radius>0.65</radius><length>4.2</length></cylinder></geometry></collision>
+      <collision name="mid_column_se_collision"><pose>13 -9 5.5 0 0 0</pose><geometry><cylinder><radius>0.65</radius><length>4.2</length></cylinder></geometry></collision>
+      <visual name="mid_columns"><pose>0 0 5.5 0 0 0</pose><geometry><box><size>0.01 0.01 0.01</size></box></geometry></visual>
+      <visual name="mid_column_nw"><pose>-13 9 5.5 0 0 0</pose><geometry><cylinder><radius>0.65</radius><length>4.2</length></cylinder></geometry><material><ambient>0.20 0.21 0.22 1</ambient><diffuse>0.40 0.42 0.44 1</diffuse><specular>0.70 0.72 0.74 1</specular></material></visual>
+      <visual name="mid_column_ne"><pose>13 9 5.5 0 0 0</pose><geometry><cylinder><radius>0.65</radius><length>4.2</length></cylinder></geometry><material><ambient>0.20 0.21 0.22 1</ambient><diffuse>0.40 0.42 0.44 1</diffuse><specular>0.70 0.72 0.74 1</specular></material></visual>
+      <visual name="mid_column_sw"><pose>-13 -9 5.5 0 0 0</pose><geometry><cylinder><radius>0.65</radius><length>4.2</length></cylinder></geometry><material><ambient>0.20 0.21 0.22 1</ambient><diffuse>0.40 0.42 0.44 1</diffuse><specular>0.70 0.72 0.74 1</specular></material></visual>
+      <visual name="mid_column_se"><pose>13 -9 5.5 0 0 0</pose><geometry><cylinder><radius>0.65</radius><length>4.2</length></cylinder></geometry><material><ambient>0.20 0.21 0.22 1</ambient><diffuse>0.40 0.42 0.44 1</diffuse><specular>0.70 0.72 0.74 1</specular></material></visual>
+      <collision name="level_1_to_2_stair_collision"><pose>15 -7 5.55 0 -0.86 0</pose><geometry><box><size>1.8 4.5 0.35</size></box></geometry></collision>
+      <visual name="level_1_to_2_stair"><pose>15 -7 5.55 0 -0.86 0</pose><geometry><box><size>1.8 4.5 0.35</size></box></geometry><material><ambient>0.26 0.27 0.28 1</ambient><diffuse>0.48 0.50 0.52 1</diffuse></material></visual>
+      <collision name="prep_pad_01_collision"><pose>-10 2.5 8.47 0 0 0</pose><geometry><cylinder><radius>4.2</radius><length>0.12</length></cylinder></geometry></collision>
+      <collision name="prep_pad_02_collision"><pose>0 2.5 8.47 0 0 0</pose><geometry><cylinder><radius>4.2</radius><length>0.12</length></cylinder></geometry></collision>
+      <collision name="prep_pad_03_collision"><pose>10 2.5 8.47 0 0 0</pose><geometry><cylinder><radius>4.2</radius><length>0.12</length></cylinder></geometry></collision>
+      <visual name="prep_pad_01"><pose>-10 2.5 8.47 0 0 0</pose><geometry><cylinder><radius>4.2</radius><length>0.12</length></cylinder></geometry><material><ambient>0.06 0.065 0.07 1</ambient><diffuse>0.10 0.11 0.12 1</diffuse><specular>0.30 0.32 0.34 1</specular></material></visual>
+      <visual name="prep_pad_02"><pose>0 2.5 8.47 0 0 0</pose><geometry><cylinder><radius>4.2</radius><length>0.12</length></cylinder></geometry><material><ambient>0.06 0.065 0.07 1</ambient><diffuse>0.10 0.11 0.12 1</diffuse><specular>0.30 0.32 0.34 1</specular></material></visual>
+      <visual name="prep_pad_03"><pose>10 2.5 8.47 0 0 0</pose><geometry><cylinder><radius>4.2</radius><length>0.12</length></cylinder></geometry><material><ambient>0.06 0.065 0.07 1</ambient><diffuse>0.10 0.11 0.12 1</diffuse><specular>0.30 0.32 0.34 1</specular></material></visual>
+      <visual name="prep_warning_line_front"><pose>0 -12.8 8.46 0 0 0</pose><geometry><box><size>34 0.35 0.05</size></box></geometry><material><ambient>0.70 0.48 0.01 1</ambient><diffuse>1 0.78 0.03 1</diffuse><emissive>0.10 0.06 0 1</emissive></material></visual>
+      <collision name="maintenance_cabinet_collision"><pose>11 -9 9.45 0 0 0</pose><geometry><box><size>4.5 2.2 2.0</size></box></geometry></collision>
+      <visual name="maintenance_cabinet"><pose>11 -9 9.45 0 0 0</pose><geometry><box><size>4.5 2.2 2.0</size></box></geometry><material><ambient>0.10 0.17 0.22 1</ambient><diffuse>0.18 0.32 0.42 1</diffuse></material></visual>
+
+      <!-- 第三层：44 x 34 m 主起降甲板 -->
+      <collision name="level_3_main_deck_collision"><pose>0 0 14.0 0 0 0</pose><geometry><box><size>50 38 0.9</size></box></geometry></collision>
+      <visual name="level_3_main_deck"><pose>0 0 14.0 0 0 0</pose><geometry><box><size>50 38 0.9</size></box></geometry><material><ambient>0.055 0.06 0.07 1</ambient><diffuse>0.10 0.115 0.13 1</diffuse><specular>0.60 0.64 0.68 1</specular></material></visual>
+      <collision name="upper_column_nw_collision"><pose>-14 10 11.15 0 0 0</pose><geometry><cylinder><radius>0.62</radius><length>5.3</length></cylinder></geometry></collision>
+      <collision name="upper_column_ne_collision"><pose>14 10 11.15 0 0 0</pose><geometry><cylinder><radius>0.62</radius><length>5.3</length></cylinder></geometry></collision>
+      <collision name="upper_column_sw_collision"><pose>-14 -10 11.15 0 0 0</pose><geometry><cylinder><radius>0.62</radius><length>5.3</length></cylinder></geometry></collision>
+      <collision name="upper_column_se_collision"><pose>14 -10 11.15 0 0 0</pose><geometry><cylinder><radius>0.62</radius><length>5.3</length></cylinder></geometry></collision>
+      <visual name="upper_column_nw"><pose>-14 10 11.15 0 0 0</pose><geometry><cylinder><radius>0.62</radius><length>5.3</length></cylinder></geometry><material><ambient>0.20 0.21 0.22 1</ambient><diffuse>0.40 0.42 0.44 1</diffuse></material></visual>
+      <visual name="upper_column_ne"><pose>14 10 11.15 0 0 0</pose><geometry><cylinder><radius>0.62</radius><length>5.3</length></cylinder></geometry><material><ambient>0.20 0.21 0.22 1</ambient><diffuse>0.40 0.42 0.44 1</diffuse></material></visual>
+      <visual name="upper_column_sw"><pose>-14 -10 11.15 0 0 0</pose><geometry><cylinder><radius>0.62</radius><length>5.3</length></cylinder></geometry><material><ambient>0.20 0.21 0.22 1</ambient><diffuse>0.40 0.42 0.44 1</diffuse></material></visual>
+      <visual name="upper_column_se"><pose>14 -10 11.15 0 0 0</pose><geometry><cylinder><radius>0.62</radius><length>5.3</length></cylinder></geometry><material><ambient>0.20 0.21 0.22 1</ambient><diffuse>0.40 0.42 0.44 1</diffuse></material></visual>
+      <collision name="level_2_to_3_stair_collision"><pose>-17 -8 11.15 0 -0.80 0</pose><geometry><box><size>1.8 5.8 0.38</size></box></geometry></collision>
+      <visual name="level_2_to_3_stair"><pose>-17 -8 11.15 0 -0.80 0</pose><geometry><box><size>1.8 5.8 0.38</size></box></geometry><material><ambient>0.26 0.27 0.28 1</ambient><diffuse>0.48 0.50 0.52 1</diffuse></material></visual>
+      <visual name="main_pad_circle"><pose>0 0 14.50 0 0 0</pose><geometry><cylinder><radius>11.5</radius><length>0.07</length></cylinder></geometry><material><ambient>0.08 0.085 0.09 1</ambient><diffuse>0.14 0.15 0.16 1</diffuse><specular>0.38 0.40 0.42 1</specular></material></visual>
+      <visual name="main_H_left"><pose>-3.2 0 14.57 0 0 0</pose><geometry><box><size>1.5 10 0.10</size></box></geometry><material><ambient>0.85 0.85 0.85 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.10 0.10 0.10 1</emissive></material></visual>
+      <visual name="main_H_right"><pose>3.2 0 14.57 0 0 0</pose><geometry><box><size>1.5 10 0.10</size></box></geometry><material><ambient>0.85 0.85 0.85 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.10 0.10 0.10 1</emissive></material></visual>
+      <visual name="main_H_cross"><pose>0 0 14.57 0 0 0</pose><geometry><box><size>6.5 1.5 0.10</size></box></geometry><material><ambient>0.85 0.85 0.85 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.10 0.10 0.10 1</emissive></material></visual>
+      <visual name="top_warning_north"><pose>0 18.1 14.50 0 0 0</pose><geometry><box><size>48 0.45 0.08</size></box></geometry><material><ambient>0.78 0.52 0 1</ambient><diffuse>1 0.78 0.02 1</diffuse></material></visual>
+      <visual name="top_warning_south"><pose>0 -18.1 14.50 0 0 0</pose><geometry><box><size>48 0.45 0.08</size></box></geometry><material><ambient>0.78 0.52 0 1</ambient><diffuse>1 0.78 0.02 1</diffuse></material></visual>
+      <visual name="top_warning_east"><pose>24.1 0 14.50 0 0 0</pose><geometry><box><size>0.45 35 0.08</size></box></geometry><material><ambient>0.78 0.52 0 1</ambient><diffuse>1 0.78 0.02 1</diffuse></material></visual>
+      <visual name="top_warning_west"><pose>-24.1 0 14.50 0 0 0</pose><geometry><box><size>0.45 35 0.08</size></box></geometry><material><ambient>0.78 0.52 0 1</ambient><diffuse>1 0.78 0.02 1</diffuse></material></visual>
+
+      <!-- 三层护栏：用细长 box 作为低成本碰撞护栏。 -->
+      <collision name="top_rail_north_collision"><pose>0 19.1 15.25 0 0 0</pose><geometry><box><size>50 0.20 1.4</size></box></geometry></collision>
+      <collision name="top_rail_south_collision"><pose>0 -19.1 15.25 0 0 0</pose><geometry><box><size>50 0.20 1.4</size></box></geometry></collision>
+      <collision name="top_rail_east_collision"><pose>25.1 0 15.25 0 0 0</pose><geometry><box><size>0.20 37 1.4</size></box></geometry></collision>
+      <collision name="top_rail_west_collision"><pose>-25.1 0 15.25 0 0 0</pose><geometry><box><size>0.20 37 1.4</size></box></geometry></collision>
+      <visual name="top_rail_north"><pose>0 19.1 15.25 0 0 0</pose><geometry><box><size>50 0.20 1.4</size></box></geometry><material><ambient>0.10 0.11 0.12 1</ambient><diffuse>0.22 0.24 0.26 1</diffuse><specular>0.7 0.7 0.7 1</specular></material></visual>
+      <visual name="top_rail_south"><pose>0 -19.1 15.25 0 0 0</pose><geometry><box><size>50 0.20 1.4</size></box></geometry><material><ambient>0.10 0.11 0.12 1</ambient><diffuse>0.22 0.24 0.26 1</diffuse><specular>0.7 0.7 0.7 1</specular></material></visual>
+      <visual name="top_rail_east"><pose>25.1 0 15.25 0 0 0</pose><geometry><box><size>0.20 37 1.4</size></box></geometry><material><ambient>0.10 0.11 0.12 1</ambient><diffuse>0.22 0.24 0.26 1</diffuse><specular>0.7 0.7 0.7 1</specular></material></visual>
+      <visual name="top_rail_west"><pose>-25.1 0 15.25 0 0 0</pose><geometry><box><size>0.20 37 1.4</size></box></geometry><material><ambient>0.10 0.11 0.12 1</ambient><diffuse>0.22 0.24 0.26 1</diffuse><specular>0.7 0.7 0.7 1</specular></material></visual>
+
+      <!-- 四角信号灯 -->
+      <visual name="signal_red_nw"><pose>-20 15 15.30 0 0 0</pose><geometry><sphere><radius>0.38</radius></sphere></geometry><material><ambient>0.8 0.01 0.01 1</ambient><diffuse>1 0.02 0.02 1</diffuse><emissive>1 0.01 0.01 1</emissive></material></visual>
+      <visual name="signal_white_ne"><pose>20 15 15.30 0 0 0</pose><geometry><sphere><radius>0.38</radius></sphere></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.8 0.8 0.8 1</emissive></material></visual>
+      <visual name="signal_green_sw"><pose>-20 -15 15.30 0 0 0</pose><geometry><sphere><radius>0.38</radius></sphere></geometry><material><ambient>0.01 0.7 0.04 1</ambient><diffuse>0.02 1 0.08 1</diffuse><emissive>0.01 0.9 0.04 1</emissive></material></visual>
+      <visual name="signal_red_se"><pose>20 -15 15.30 0 0 0</pose><geometry><sphere><radius>0.38</radius></sphere></geometry><material><ambient>0.8 0.01 0.01 1</ambient><diffuse>1 0.02 0.02 1</diffuse><emissive>1 0.01 0.01 1</emissive></material></visual>
+      <light name="top_corner_light_nw" type="point"><pose>-20 15 15.8 0 0 0</pose><diffuse>1 0.10 0.08 1</diffuse><specular>1 0.10 0.08 1</specular><attenuation><range>18</range><constant>0.8</constant><linear>0.08</linear><quadratic>0.02</quadratic></attenuation></light>
+      <light name="top_corner_light_ne" type="point"><pose>20 15 15.8 0 0 0</pose><diffuse>1 1 0.9 1</diffuse><specular>1 1 0.9 1</specular><attenuation><range>18</range><constant>0.8</constant><linear>0.08</linear><quadratic>0.02</quadratic></attenuation></light>
+      <light name="top_corner_light_sw" type="point"><pose>-20 -15 15.8 0 0 0</pose><diffuse>0.08 1 0.15 1</diffuse><specular>0.08 1 0.15 1</specular><attenuation><range>18</range><constant>0.8</constant><linear>0.08</linear><quadratic>0.02</quadratic></attenuation></light>
+      <light name="top_corner_light_se" type="point"><pose>20 -15 15.8 0 0 0</pose><diffuse>1 0.10 0.08 1</diffuse><specular>1 0.10 0.08 1</specular><attenuation><range>18</range><constant>0.8</constant><linear>0.08</linear><quadratic>0.02</quadratic></attenuation></light>
+    </link>
+  </model>
+</sdf>

@@ -60,6 +60,7 @@ install(PROGRAMS
 install(DIRECTORY
   models
   worlds
+  launch
   config
   DESTINATION share/${PROJECT_NAME}
 )

@@ -1,6 +1,6 @@
 <?xml version='1.0' ?>
 <sdf version="1.6">
-    <model name="waves">
+    <model name="Unified_Sea_Surface">
         <static>true</static>
         <link name="link">
             <visual name="visual">
@@ -12,7 +12,7 @@
                         <uri>meshes/mesh.dae</uri>
                     </mesh>
                 </geometry>
-                <plugin filename="ignition-gazebo-shader-param-system" name="ignition::gazebo::systems::ShaderParam">
+                <plugin filename="gz-sim-shader-param-system" name="gz::sim::systems::ShaderParam">
                     <shader language="glsl">
                         <vertex>materials/programs/GerstnerWaves_vs_330.glsl</vertex>
                         <fragment>materials/programs/GerstnerWaves_fs_330.glsl</fragment>
@@ -37,19 +37,19 @@
                         <shader>vertex</shader>
                         <name>bumpScale</name>
                         <type>float_array</type>
-                        <value>115 95</value>
+                        <value>25 25</value>
                     </param>
                     <param>
                         <shader>vertex</shader>
                         <name>bumpSpeed</name>
                         <type>float_array</type>
-                        <value>0.055 0.022</value>
+                        <value>0.01 0.01</value>
                     </param>
                     <param>
                         <shader>vertex</shader>
                         <name>amplitude</name>
                         <type>float_array</type>
-                        <value>0.38 0.24 0.16</value>
+                        <value>0.42 0.28 0.21</value>
                     </param>
                     <param>
                         <shader>vertex</shader>
@@ -61,7 +61,7 @@
                         <shader>vertex</shader>
                         <name>omega</name>
                         <type>float_array</type>
-                        <value>0.65 1.35 0.92</value>
+                        <value>0.5 1.7 1.0</value>
                     </param>
                     <param>
                         <shader>vertex</shader>
@@ -85,7 +85,7 @@
                         <shader>vertex</shader>
                         <name>steepness</name>
                         <type>float_array</type>
-                        <value>0.9 1.25 0.75</value>
+                        <value>1.0 1.5 0.8</value>
                     </param>
                     <param>
                         <shader>vertex</shader>
@@ -110,13 +110,13 @@
                         <shader>fragment</shader>
                         <name>hdrMultiplier</name>
                         <type>float</type>
-                        <value>0.65</value>
+                        <value>0.4</value>
                     </param>
                     <param>
                         <shader>fragment</shader>
                         <name>fresnelPower</name>
                         <type>float</type>
-                        <value>4.2</value>
+                        <value>5.0</value>
                     </param>
                     <param>
                         <shader>fragment</shader>

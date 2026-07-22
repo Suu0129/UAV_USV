@@ -1,71 +1,46 @@
 # uav_usv_gazebo
 
-Ownership: simulation environment team.
+本包负责 Gazebo 世界、地形、海面任务设施、环境模型和 Gazebo 系统插件。
+Catalina 湖湾追捕场景已从 `uav_usv_sim` 迁移到本包；本次迁移不修改其它 ROS 2 包。
+控制和任务节点仍由 `uav_usv_sim` 负责。
 
-This package owns the runnable maritime world, environmental models, weather,
-coastline wrapper, and Gazebo system plugins. Control and mission nodes remain
-in `uav_usv_sim`.
+## Catalina 湖湾追捕场景
 
-## Contents
+场景文件为 `worlds/catalina_pursuit.sdf`，包含 Catalina 地形、唯一
+`Unified_Sea_Surface`、Gerstner 波浪、三层无人机平台、岸边基站、岸边碰撞边界、
+浮标、礁石、灯塔、无人艇避障物和任务点。模型与地形资源全部位于本包的
+`models/` 目录，启动时不依赖 `uav_usv_sim` 的资源路径。
 
-- `worlds/default.sdf`: complete ocean environment with coastline, weather,
-  fog, wind field, obstacles, moving vessels, and offshore facilities.
-- `worlds/vrx_sydney_regatta_custom.sdf`: isolated VRX-style Sydney Regatta
-  environment owned by this package, with the custom platform, reefs, harbor,
-  lighthouses, buoys, and animated full-ocean wave surface.
-- `plugins/BoatWaveFollower.cc`: wave-following motion for boats and floating objects.
-- `plugins/DroneDeckFollower.cc`: parked-UAV deck attachment system.
-- `config/sydney_coast.model.*`: local wrapper for the Sydney Regatta coastline.
-- `models/simple_boat`: sensor-equipped USV and UAV landing deck.
-- `models/waves`: animated Gerstner-wave surface.
-- `models/medium_buoy` and `models/green_channel_buoy`: swaying channel marks.
-- `models/target_vessel`: automatically moving maritime traffic vessel.
+## 其它环境资源
 
-- `models/shore_platform`: collidable shoreline UAV helipad with an access pier.
-- `models/rock_outcrop`: collidable marine rock cluster for obstacle courses.
-- `models/green_channel_buoy`: illuminated starboard channel mark.
-- `models/aquaculture_cage`: floating net pen with submerged net walls.
-- `models/floating_barrel`: weathered oil-drum obstacle.
-- `models/life_raft`: abandoned inflatable emergency raft.
-- `models/driftwood`: floating logs and broken planks.
-- `models/marina_pier`: illuminated T-head timber pier.
-- `models/offshore_wind_turbine`: rotating offshore wind turbine with warning lights.
-- `models/harbor_breakwater`: illuminated U-shaped harbor and concrete quay.
-- `models/harbor_tug`: moving rescue tug with particle wake.
-- `models/fishing_boat`: moving fishing vessel with outriggers and particle wake.
-- `models/person_overboard`: floating casualty for rescue-perception tests.
+本包同时提供默认海面、Sydney Regatta 岸线封装、动态船只、波浪插件以及
+岸边平台、礁石、浮标、码头和无人艇模型。常用世界包括：
 
-## Run
+- `worlds/default.sdf`
+- `worlds/catalina_pursuit.sdf`
+- `worlds/vrx_sydney_regatta_custom.sdf`
+- `worlds/capture_ocean_sim.sdf`
 
-This workspace currently targets ROS 2 Humble. If your team uses another ROS 2
-distribution, make sure the Gazebo dependency versions in `CMakeLists.txt`
-match your local installation.
+## 构建和启动 Catalina 场景
 
 ```bash
-cd ~/UAV_USV
-source /opt/ros/humble/setup.bash
-colcon build --packages-select uav_usv_gazebo
+cd /home/ssy/UAV_USV
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install --packages-select uav_usv_gazebo
 source install/setup.bash
-ros2 run uav_usv_gazebo run_gz_world.sh
+ros2 launch uav_usv_gazebo catalina_pursuit.launch.py
 ```
 
-Run the isolated VRX-style world without changing the default world:
+也可以直接启动 SDF：
 
 ```bash
-ros2 run uav_usv_gazebo run_gz_world.sh vrx_sydney_regatta_custom
+GZ_SIM_RESOURCE_PATH="$PWD/install/uav_usv_gazebo/share/uav_usv_gazebo/models" \
+  gz sim -r "$PWD/install/uav_usv_gazebo/share/uav_usv_gazebo/worlds/catalina_pursuit.sdf"
 ```
 
-PX4 asset synchronization is also owned by this package:
+使用其它世界时传入绝对路径：
 
 ```bash
-export PX4_DIR=/path/to/PX4-Autopilot
-ros2 run uav_usv_gazebo sync_to_px4.sh
+ros2 launch uav_usv_gazebo catalina_pursuit.launch.py \
+  world:=/absolute/path/to/world.sdf
 ```
-
-The first run may download the Sydney Regatta coastline into
-`/var/tmp/UAV_USV_gz_fuel` and generate local assets under
-`/var/tmp/UAV_USV_assets`.
-
-## 第一阶段任务
-
-本包负责海面世界、动态目标船和标准测试场景。

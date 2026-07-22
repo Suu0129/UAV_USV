@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <world name="lake_pursuit_task">
+    <gui fullscreen="0">
+      <plugin filename="MinimalScene" name="3D View">
+        <gz-gui><title>3D View</title><property type="bool" key="showTitleBar">false</property><property type="string" key="state">docked</property></gz-gui>
+        <engine>ogre2</engine><scene>scene</scene>
+        <ambient_light>0.58 0.58 0.58</ambient_light><background_color>0.70 0.78 0.86</background_color>
+        <camera_pose>-20 0 500 0 1.5708 1.5708</camera_pose>
+        <camera_clip><near>0.25</near><far>5000</far></camera_clip>
+      </plugin>
+      <plugin filename="WorldControl" name="World control">
+        <gz-gui><title>World control</title><property type="bool" key="showTitleBar">false</property><property type="string" key="state">floating</property></gz-gui>
+        <play_pause>true</play_pause><step>true</step><start_paused>false</start_paused>
+      </plugin>
+      <plugin filename="WorldStats" name="World stats">
+        <gz-gui><title>World stats</title><property type="bool" key="showTitleBar">false</property><property type="string" key="state">floating</property></gz-gui>
+        <sim_time>true</sim_time><real_time>true</real_time><real_time_factor>true</real_time_factor><iterations>true</iterations>
+      </plugin>
+    </gui>
+    <!-- Gazebo Sim 8 / Harmonic 系统配置，保持现有 sim 世界的物理与 GUI 行为。 -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-air-pressure-system" name="gz::sim::systems::AirPressure"/>
+    <plugin filename="gz-sim-air-speed-system" name="gz::sim::systems::AirSpeed"/>
+    <plugin filename="gz-sim-apply-link-wrench-system" name="gz::sim::systems::ApplyLinkWrench"/>
+    <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"/>
+    <plugin filename="gz-sim-magnetometer-system" name="gz::sim::systems::Magnetometer"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+    <plugin filename="gz-sim-buoyancy-system" name="gz::sim::systems::Buoyancy"><uniform_fluid_density>1000</uniform_fluid_density></plugin>
+
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6.0e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+    <scene>
+      <grid>false</grid>
+      <ambient>0.58 0.58 0.58 1</ambient>
+      <background>0.70 0.70 0.70 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model><world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>32.82</latitude_deg><longitude_deg>35.58</longitude_deg><elevation>-209</elevation><heading_deg>0</heading_deg>
+    </spherical_coordinates>
+    <light name="sun" type="directional">
+      <pose>0 0 800 0 0 0</pose><cast_shadows>true</cast_shadows>
+      <diffuse>1 0.98 0.92 1</diffuse><specular>0.35 0.35 0.32 1</specular><direction>-0.45 0.25 -0.86</direction>
+    </light>
+
+    <!-- 原始卫星地形与山体完整保留。 -->
+    <include><uri>model://sea_of_galilee</uri><name>Sea_Of_Galilee_Terrain</name><pose>0 0 0 0 0 0</pose></include>
+
+    <!-- 水位提高约5m并扩展，覆盖无任务意义的低地，保留高岸坡和远山。 -->
+    <model name="Large_Lake_Water">
+      <static>true</static><pose>-10 0 -10.0 0 0 0</pose>
+      <link name="water_link">
+        <visual name="blue_green_water"><pose>0 0 -0.02 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>720 1000</size></plane></geometry><material><ambient>0 0.12 0.24 0.70</ambient><diffuse>0 0.25 0.40 0.70</diffuse><specular>0.36 0.44 0.50 1</specular></material></visual>
+      </link>
+    </model>
+    <include><uri>model://lake_waves_large</uri><name>Lake_Animated_Waves</name><pose>-10 0 -9.965 0 0 0</pose></include>
+
+    <!-- 西南岸基地：坐标依据 glTF 高程采样，不改变原地图。 -->
+    <include><uri>model://uav_launch_platform_3tier</uri><name>Drone_Command_Platform_3F</name><pose>-285 -150 -8 0 0 0</pose></include>
+    <include><uri>model://luxury_shore_base_station</uri><name>Shore_Command_Base</name><pose>-305 -115 -7.5 0 0 0.45</pose></include>
+
+    <!-- 基地道路、标牌、围栏和岸边绿化。 -->
+    <model name="Shore_Base_Environment_Details">
+      <static>true</static>
+      <link name="details_link">
+        <collision name="base_road_collision"><pose>-295 -132 -7.0 0 0 -0.52</pose><geometry><box><size>48 7 0.35</size></box></geometry></collision>
+        <visual name="base_road"><pose>-295 -132 -7.0 0 0 -0.52</pose><geometry><box><size>48 7 0.35</size></box></geometry><material><ambient>0.09 0.09 0.085 1</ambient><diffuse>0.17 0.17 0.16 1</diffuse></material></visual>
+        <visual name="UAV_USV_BASE_sign"><pose>-305 -126 0.0 0 0 0.45</pose><geometry><box><size>8 0.25 2.2</size></box></geometry><material><ambient>0.03 0.16 0.26 1</ambient><diffuse>0.06 0.34 0.52 1</diffuse><emissive>0.01 0.08 0.16 1</emissive></material></visual>
+        <collision name="fence_collision"><pose>-312 -137 -5.3 0 0 -0.52</pose><geometry><box><size>22 0.22 2.2</size></box></geometry></collision>
+        <visual name="security_fence"><pose>-312 -137 -5.3 0 0 -0.52</pose><geometry><box><size>22 0.22 2.2</size></box></geometry><material><ambient>0.22 0.23 0.22 1</ambient><diffuse>0.52 0.54 0.52 1</diffuse></material></visual>
+        <collision name="tree_01_collision"><pose>-325 -145 -2.5 0 0 0</pose><geometry><cylinder><radius>0.65</radius><length>10</length></cylinder></geometry></collision>
+        <visual name="tree_01_trunk"><pose>-325 -145 -2.5 0 0 0</pose><geometry><cylinder><radius>0.65</radius><length>10</length></cylinder></geometry><material><ambient>0.18 0.08 0.025 1</ambient><diffuse>0.32 0.16 0.05 1</diffuse></material></visual>
+        <visual name="tree_01_crown"><pose>-325 -145 5.5 0 0 0</pose><geometry><sphere><radius>6</radius></sphere></geometry><material><ambient>0.04 0.22 0.05 1</ambient><diffuse>0.08 0.40 0.09 1</diffuse></material></visual>
+        <collision name="tree_02_collision"><pose>-275 -105 -3.0 0 0 0</pose><geometry><cylinder><radius>0.6</radius><length>8</length></cylinder></geometry></collision>
+        <visual name="tree_02_trunk"><pose>-275 -105 -3.0 0 0 0</pose><geometry><cylinder><radius>0.6</radius><length>8</length></cylinder></geometry><material><ambient>0.18 0.08 0.025 1</ambient><diffuse>0.32 0.16 0.05 1</diffuse></material></visual>
+        <visual name="tree_02_crown"><pose>-275 -105 4.0 0 0 0</pose><geometry><sphere><radius>5.5</radius></sphere></geometry><material><ambient>0.04 0.22 0.05 1</ambient><diffuse>0.08 0.40 0.09 1</diffuse></material></visual>
+        <light name="base_road_light" type="point"><pose>-295 -132 2 0 0 0</pose><cast_shadows>false</cast_shadows><intensity>1.5</intensity><diffuse>0.95 0.95 0.86 1</diffuse><attenuation><range>45</range><constant>0.8</constant><linear>0.03</linear><quadratic>0.0015</quadratic></attenuation></light>
+      </link>
+    </model>
+
+    <!-- 所有湖面障碍物相对水面 Z=0 建模，整体下移到实际湖面。 -->
+    <include><uri>model://lake_task_obstacles</uri><name>Lake_Task_Obstacles</name><pose>-10 0 -10 0 0 0</pose></include>
+    <include><uri>model://mission_points</uri><name>Mission_Points</name><pose>-10 0 -10 0 0 0</pose></include>
+  </world>
+</sdf>
