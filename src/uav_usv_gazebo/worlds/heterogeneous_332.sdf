@@ -59,13 +59,13 @@
     <include><uri>model://x500_mono_cam_down</uri><name>uav_02</name><pose>-75.00 -215.00 19.75 0 0 0.559</pose></include>
     <include><uri>model://x500_mono_cam_down</uri><name>uav_03</name><pose>-63.14 -207.57 19.75 0 0 0.559</pose></include>
 
-    <!-- Display IDs: USV_01 blue, USV_02 green, USV_03 cyan. -->
-    <include><uri>model://sim332_usv_blue</uri><name>usv_01</name><pose>-120 -305 0 0 0 0.10</pose></include>
-    <include><uri>model://sim332_usv_green</uri><name>usv_02</name><pose>-75 -320 0 0 0 0.05</pose></include>
-    <include><uri>model://sim332_usv_cyan</uri><name>usv_03</name><pose>-30 -305 0 0 0 -0.05</pose></include>
-
-    <include><uri>model://sim332_friendly_ship</uri><name>friendly_ship</name><pose>-150 -355 0 0 0 0.25</pose></include>
-    <include><uri>model://sim332_enemy_ship</uri><name>enemy_ship</name><pose>-80 -345 0 0 0 2.60</pose></include>
+    <!-- Existing 4x USV-M1500 fleet enlarged uniformly by 1.5x (effective 6x).
+         Geometry, primitive collision, equipment / sensor poses, mass and
+         inertia are scaled consistently. The 0.03 m origin height keeps the
+         hull waterline aligned with the sea visual at z=0.015 m. -->
+    <include><uri>model://usv_m1500_demo_blue</uri><name>USV-M15001</name><pose>-100 -245 0.03 0 0 0.35</pose></include>
+    <include><uri>model://usv_m1500_demo_red</uri><name>USV-M15002</name><pose>-65 -260 0.03 0 0 1.10</pose></include>
+    <include><uri>model://usv_m1500_demo_green</uri><name>USV-M15003</name><pose>-30 -275 0.03 0 0 2.55</pose></include>
 
     <light name="sun" type="directional"><pose>0 0 100 0 0 0</pose><cast_shadows>true</cast_shadows><intensity>1.1</intensity><direction>-0.35 0.2 -0.92</direction><diffuse>0.92 0.92 0.88 1</diffuse><specular>0.25 0.25 0.25 1</specular></light>
   </world>
