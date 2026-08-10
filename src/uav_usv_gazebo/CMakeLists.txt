@@ -140,8 +140,6 @@ install(PROGRAMS
   tools/prepare_fleet_mid360.py
   tools/run_vrx_water_preview.sh
   tools/sync_to_px4.sh
-  scripts/create_usv_m1500_catamaran_blender.py
-  scripts/create_usv_m1500_demo_variants.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

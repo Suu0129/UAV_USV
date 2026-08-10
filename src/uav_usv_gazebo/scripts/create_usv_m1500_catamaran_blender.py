@@ -121,53 +121,76 @@ def cylinder(name, location, radius, depth, mat, vertices=12, direction=None):
     return obj
 
 
+HULL_STATIONS = (
+    # x, half width, deck height, keel height.  The broad, flat transom and
+    # nearly parallel working body taper through four progressively narrower
+    # bow stations to the acute nose visible in the reference photograph.
+    (-0.745, 0.128, 0.152, -0.152),
+    (-0.620, 0.137, 0.158, -0.158),
+    (-0.360, 0.140, 0.160, -0.160),
+    (-0.080, 0.140, 0.160, -0.160),
+    (0.180, 0.137, 0.157, -0.154),
+    (0.380, 0.126, 0.146, -0.140),
+    (0.545, 0.101, 0.121, -0.112),
+    (0.665, 0.060, 0.082, -0.075),
+    (0.745, 0.014, 0.036, -0.030),
+)
+
+
+def hull_profile(x):
+    """Linearly interpolate demi-hull width and heights at longitudinal x."""
+    if x <= HULL_STATIONS[0][0]:
+        return HULL_STATIONS[0][1:]
+    if x >= HULL_STATIONS[-1][0]:
+        return HULL_STATIONS[-1][1:]
+    for left, right in zip(HULL_STATIONS, HULL_STATIONS[1:]):
+        if left[0] <= x <= right[0]:
+            ratio = (x - left[0]) / (right[0] - left[0])
+            return tuple(left[i] + ratio * (right[i] - left[i])
+                         for i in range(1, 4))
+    raise ValueError(f"x={x} is outside the USV-M1500 hull profile")
+
+
 def create_hull(name, center_y, aluminum):
-    # Nine-station deck outline: a long parallel working body, a hard shoulder,
-    # a low acute bow and a flat transom. Four rings create chamfered topsides
-    # and a narrow V-like keel instead of a rectangular pontoon.
-    outline = [
-        (0.720, 0.000), (0.600, 0.076), (0.390, 0.128),
-        (0.120, 0.140), (-0.570, 0.140), (-0.745, 0.130),
-        (-0.745, -0.130), (-0.570, -0.140), (0.120, -0.140),
-        (0.390, -0.128), (0.610, -0.076),
-    ]
+    # Each station is a closed eight-point section.  Connecting those sections
+    # produces one continuous, manifold shell per pontoon: a broad deck flange,
+    # folded upper shoulder, sloping topside, hard lower chine and narrow V keel.
+    # This is deliberately a low-poly loft, not a stack of overlapping boxes.
+    sections = []
+    for x, half_width, deck_z, keel_z in HULL_STATIONS:
+        shoulder_z = deck_z - max(0.024, 0.12 * (deck_z - keel_z))
+        chine_z = keel_z + max(0.038, 0.22 * (deck_z - keel_z))
+        sections.append([
+            (x, center_y - 0.76 * half_width, deck_z),
+            (x, center_y + 0.76 * half_width, deck_z),
+            (x, center_y + half_width, shoulder_z),
+            (x, center_y + 0.72 * half_width, chine_z),
+            (x, center_y + 0.13 * half_width, keel_z),
+            (x, center_y - 0.13 * half_width, keel_z),
+            (x, center_y - 0.72 * half_width, chine_z),
+            (x, center_y - half_width, shoulder_z),
+        ])
 
-    def top_height(x):
-        if x >= 0.70:
-            return 0.045
-        if x >= 0.55:
-            return 0.105
-        if x >= 0.34:
-            return 0.148
-        return 0.158
+    section_size = len(sections[0])
+    vertices = [vertex for section in sections for vertex in section]
+    faces = []
+    for station_index in range(len(sections) - 1):
+        current = station_index * section_size
+        following = (station_index + 1) * section_size
+        for section_index in range(section_size):
+            next_index = (section_index + 1) % section_size
+            faces.append((current + section_index,
+                          current + next_index,
+                          following + next_index,
+                          following + section_index))
+    # Flat transom and tiny bow cap close the two ends of the manifold loft.
+    faces.append(tuple(reversed(range(section_size))))
+    bow_start = (len(sections) - 1) * section_size
+    faces.append(tuple(bow_start + i for i in range(section_size)))
 
-    top = [(x, center_y + y, top_height(x)) for x, y in outline]
-    upper_chine = [
-        (x, center_y + y * 0.93, top_height(x) - 0.145)
-        for x, y in outline
-    ]
-    lower_chine = [
-        (x, center_y + y * 0.68,
-         -0.105 if x < 0.55 else -0.075)
-        for x, y in outline
-    ]
-    keel = [
-        (x, center_y + y * 0.20,
-         -0.150 if x < 0.52 else -0.090)
-        for x, y in outline
-    ]
-    vertices = top + upper_chine + lower_chine + keel
-    n = len(outline)
-    faces = [tuple(range(n))]
-    for ring in range(3):
-        start, lower = ring * n, (ring + 1) * n
-        for i in range(n):
-            j = (i + 1) % n
-            faces.append((start + i, start + j, lower + j, lower + i))
-    faces.append(tuple(reversed(range(3 * n, 4 * n))))
-    # A 4 mm bevel creates the folded-aluminium highlight without rounding away
-    # the reference boat's intentionally hard, angular character.
-    return mesh_object(name, vertices, faces, aluminum, bevel=0.004)
+    # A 5 mm, two-segment bevel is enough to catch highlights on folded
+    # aluminium while retaining the reference boat's hard-chined silhouette.
+    return mesh_object(name, vertices, faces, aluminum, bevel=0.005)
 
 
 def create_handle(name, center, along_x, black, span=0.15, height=0.042):
@@ -190,23 +213,24 @@ def create_handle(name, center, along_x, black, span=0.15, height=0.042):
 
 def create_fasteners(dark_screw):
     objects = []
-    xs = (-0.64, -0.50, -0.35, -0.20, -0.05,
-          0.10, 0.25, 0.39, 0.51)
+    xs = (-0.66, -0.53, -0.40, -0.27, -0.14,
+          -0.01, 0.12, 0.25, 0.38, 0.50)
     index = 0
     for center_y in (0.405, -0.405):
         for side in (-1, 1):
             for x in xs:
-                half_width = 0.128 if x < 0.46 else max(0.045, (0.745 - x) * 0.43)
-                y = center_y + side * half_width
-                z = 0.164 if x < 0.46 else 0.151 - max(0.0, x - 0.50) * 0.42
+                half_width, deck_z, _ = hull_profile(x)
+                # Stay on the integrated deck flange, just inside the bevel.
+                y = center_y + side * half_width * 0.70
+                z = deck_z + 0.0025
                 objects.append(cylinder(f"hull_screw_{index}", (x, y, z),
                                         0.0065, 0.0035, dark_screw, 8))
                 index += 1
 
     # Fasteners around the central equipment plate.
     for x in (-0.34, -0.18, -0.02, 0.14, 0.30):
-        for y in (-0.285, 0.285):
-            objects.append(cylinder(f"platform_screw_{index}", (x, y, 0.238),
+        for y in (-0.225, 0.225):
+            objects.append(cylinder(f"platform_screw_{index}", (x, y, 0.240),
                                     0.006, 0.0035, dark_screw, 8))
             index += 1
 
@@ -215,7 +239,7 @@ def create_fasteners(dark_screw):
         for x in (-0.34, -0.08):
             for y_offset in (-0.078, 0.078):
                 objects.append(cylinder(
-                    f"hatch_screw_{index}", (x, center_y + y_offset, 0.184),
+                    f"hatch_screw_{index}", (x, center_y + y_offset, 0.188),
                     0.0055, 0.003, dark_screw, 8))
                 index += 1
     return objects
@@ -356,7 +380,7 @@ def main():
     bpy.ops.object.delete(use_global=False)
 
     aluminum = make_material(
-        "mat_aluminum_hull", (0.27, 0.30, 0.33), 0.52, 0.43, 0.022)
+        "mat_aluminum_hull", (0.45, 0.48, 0.48), 0.52, 0.43, 0.022)
     deck = make_material(
         "mat_deck_gray", (0.34, 0.37, 0.40), 0.34, 0.58, 0.014)
     cabin = make_material(
@@ -373,47 +397,51 @@ def main():
     objects = [create_hull("port_aluminum_hull", 0.405, aluminum),
                create_hull("starboard_aluminum_hull", -0.405, aluminum)]
 
-    # The reference has an open center channel and aluminium transverse rails.
-    # A compact framed platform preserves that silhouette instead of covering
-    # both pontoons with the previous full-width slab.
+    # The reference has an open center channel with a narrow equipment bridge,
+    # not a full-width slab.  The chamfered plate nests between the inner deck
+    # flanges while two transverse beams visibly tie it into both pontoons.
+    platform_outline = [
+        (-0.430, -0.245), (0.300, -0.245), (0.365, -0.190),
+        (0.365, 0.190), (0.300, 0.245), (-0.430, 0.245),
+    ]
     objects += [
-        box("forward_crossbeam", (0.33, 0, 0.188),
-            (0.065, 0.72, 0.055), aluminum, 0.008),
-        box("aft_crossbeam", (-0.40, 0, 0.188),
-            (0.065, 0.72, 0.055), aluminum, 0.008),
-        box("port_platform_rail", (-0.035, 0.265, 0.202),
-            (0.80, 0.055, 0.055), deck, 0.007),
-        box("starboard_platform_rail", (-0.035, -0.265, 0.202),
-            (0.80, 0.055, 0.055), deck, 0.007),
-        box("equipment_mounting_plate", (-0.06, 0, 0.221),
-            (0.52, 0.43, 0.035), deck, 0.009),
+        box("forward_crossbeam", (0.335, 0, 0.188),
+            (0.060, 0.755, 0.055), aluminum, 0.007),
+        box("aft_crossbeam", (-0.405, 0, 0.188),
+            (0.060, 0.755, 0.055), aluminum, 0.007),
+        prism("embedded_equipment_bridge", platform_outline,
+              0.205, 0.237, deck, bevel=0.007),
+        box("port_platform_rail", (-0.030, 0.245, 0.216),
+            (0.775, 0.036, 0.040), aluminum, 0.005),
+        box("starboard_platform_rail", (-0.030, -0.245, 0.216),
+            (0.775, 0.036, 0.040), aluminum, 0.005),
     ]
 
-    # A low tapered enclosure, sized so it reads as equipment rather than the
-    # main hull. Its chamfered front echoes the folded aluminium reference.
-    cabin_outline = [(-0.27, -0.145), (0.10, -0.145), (0.16, -0.095),
-                     (0.16, 0.095), (0.10, 0.145), (-0.27, 0.145)]
-    objects.append(prism("electronics_cabin", cabin_outline, 0.238, 0.342,
-                         cabin, bevel=0.009))
+    # Low tapered electronics cover: it rises only 82 mm above the bridge and
+    # keeps the long, low reference silhouette rather than reading as a cabin.
+    cabin_outline = [(-0.260, -0.135), (0.090, -0.135), (0.145, -0.082),
+                     (0.145, 0.082), (0.090, 0.135), (-0.260, 0.135)]
+    objects.append(prism("electronics_hatch", cabin_outline, 0.238, 0.320,
+                         cabin, bevel=0.008))
 
     # Each demi-hull receives its own inset battery hatch, as seen on the
     # sample boat. Dark under-frames create an actual seam instead of a painted
     # rectangle. A smaller payload cover sits on the central enclosure.
-    for side_name, center_y in (("port", 0.405), ("starboard", -0.405)):
-        objects.append(box(f"{side_name}_battery_hatch_frame",
+    for side_name, center_y in (("left", 0.405), ("right", -0.405)):
+        objects.append(box(f"battery_hatch_{side_name}_frame",
                            (-0.21, center_y, 0.166),
                            (0.36, 0.205, 0.010), dark_trim, 0.008))
-        objects.append(box(f"{side_name}_battery_hatch",
-                           (-0.21, center_y, 0.175),
+        objects.append(box(f"battery_hatch_{side_name}",
+                           (-0.21, center_y, 0.178),
                            (0.335, 0.180, 0.016), hatch, 0.007))
     objects += [
-        box("payload_hatch_frame", (-0.055, 0, 0.347),
+        box("payload_hatch_frame", (-0.055, 0, 0.324),
             (0.215, 0.175, 0.010), dark_trim, 0.006),
-        box("payload_hatch", (-0.055, 0, 0.355),
+        box("payload_hatch", (-0.055, 0, 0.332),
             (0.195, 0.155, 0.014), hatch, 0.006),
-        box("port_deck_non_slip", (0.235, 0.405, 0.163),
+        box("port_deck_non_slip", (0.235, 0.405, 0.166),
             (0.30, 0.17, 0.008), deck, 0.006),
-        box("starboard_deck_non_slip", (0.235, -0.405, 0.163),
+        box("starboard_deck_non_slip", (0.235, -0.405, 0.166),
             (0.30, 0.17, 0.008), deck, 0.006),
     ]
     objects += create_fasteners(screw)
@@ -434,12 +462,20 @@ def main():
 
     low, high = scene_bounds(objects)
     size = high - low
+    screw_count = sum("screw" in obj.name for obj in objects)
+    handle_count = sum(obj.name.endswith("_grip") for obj in objects)
     print(f"Reference image: {REFERENCE}")
     print(f"USV-M1500 bounds min={tuple(round(v, 4) for v in low)}")
     print(f"USV-M1500 bounds max={tuple(round(v, 4) for v in high)}")
     print(f"USV-M1500 mesh size={tuple(round(v, 4) for v in size)} metres")
-    if size.x > 1.52 or size.y > 1.11 or high.z > 0.60:
-        raise RuntimeError("USV-M1500 visual exceeds the 1.5 x 1.1 x 0.6 m envelope")
+    print(f"USV-M1500 details: {handle_count} handles, {screw_count} fasteners")
+    if not (1.47 <= size.x <= 1.52 and
+            1.05 <= size.y <= 1.11 and
+            0.46 <= size.z <= 0.60 and high.z <= 0.60):
+        raise RuntimeError(
+            "USV-M1500 visual is outside the 1.5 x 1.1 x 0.6 m design envelope")
+    if not (4 <= handle_count <= 6 and 40 <= screw_count <= 80):
+        raise RuntimeError("USV-M1500 reference detail count is outside its target range")
     export_collada(objects, OUTPUT)
     print(f"Exported Blender catamaran visual: {OUTPUT}")
 

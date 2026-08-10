@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <model name="sketchfab_ocean_wave_wmaya">
+    <static>true</static>
+    <link name="ocean_wave_visual_link">
+      <visual name="ocean_wave_visual">
+        <!-- One source-derived static frame only.  The original asset's other
+             97 frame-cache meshes are deliberately not stacked here. -->
+        <visibility_flags>0x02</visibility_flags>
+        <cast_shadows>false</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://sketchfab_ocean_wave_wmaya/meshes/ocean_wave_wmaya_lowpoly.dae</uri>
+            <!-- The converted real frame is 31.234 x 30.456 x 0.40 m.
+                 XY alone is enlarged to about 6.87 x 6.88 km so its outer
+                 rectangle remains beyond the 3 km camera clip. Z remains
+                 exactly 0.40 m and cannot become terrain-like hills. -->
+            <scale>220 226 1</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <lighting>true</lighting>
+          <ambient>0.12 0.32 0.42 0.97</ambient>
+          <diffuse>0.75 0.95 1.00 0.97</diffuse>
+          <specular>0.30 0.38 0.42 1</specular>
+          <shininess>38</shininess>
+          <emissive>0 0 0 1</emissive>
+          <double_sided>true</double_sided>
+          <pbr>
+            <metal>
+              <!-- These maps are all derived directly from the downloaded
+                   Sketchfab textures.  The packed glTF G/B channels were
+                   separated for Gazebo's roughness / metalness inputs. -->
+              <albedo_map>materials/textures/blinn1SG_baseColor_gazebo_opaque.png</albedo_map>
+              <normal_map type="tangent">materials/textures/blinn1SG_normal.png</normal_map>
+              <roughness>0.35</roughness>
+              <roughness_map>materials/textures/blinn1SG_roughness_gazebo.png</roughness_map>
+              <metalness>0.0</metalness>
+              <metalness_map>materials/textures/blinn1SG_metalness_gazebo.png</metalness_map>
+            </metal>
+          </pbr>
+        </material>
+        <!-- Harmonic / Ogre2 custom material on this same visual.  It scrolls
+             one tileable normal map twice in opposing directions and also
+             samples the real Sketchfab albedo.  No second sea is created. -->
+        <plugin filename="gz-sim-shader-param-system"
+                name="gz::sim::systems::ShaderParam">
+          <shader language="glsl">
+            <vertex>materials/programs/AnimatedBayWater_vs_330.glsl</vertex>
+            <fragment>materials/programs/AnimatedBayWater_fs_330.glsl</fragment>
+          </shader>
+          <param><shader>vertex</shader><name>bumpScale0</name><type>float_array</type><value>12 7</value></param>
+          <param><shader>vertex</shader><name>bumpScale1</name><type>float_array</type><value>5 11</value></param>
+          <param><shader>vertex</shader><name>bumpSpeed0</name><type>float_array</type><value>0.045 0.024</value></param>
+          <param><shader>vertex</shader><name>bumpSpeed1</name><type>float_array</type><value>-0.018 -0.032</value></param>
+          <param><shader>vertex</shader><name>camera_position_object_space</name></param>
+          <param><shader>vertex</shader><name>worldviewproj_matrix</name></param>
+          <param><shader>vertex</shader><name>t</name><value>TIME</value></param>
+
+          <param><shader>fragment</shader><name>deepColor</name><type>float_array</type><value>0.025 0.190 0.290 1</value></param>
+          <param><shader>fragment</shader><name>shallowColor</name><type>float_array</type><value>0.080 0.360 0.460 1</value></param>
+          <param><shader>fragment</shader><name>albedoStrength</name><type>float</type><value>0.28</value></param>
+          <param><shader>fragment</shader><name>bumpBlend</name><type>float</type><value>0.48</value></param>
+          <param><shader>fragment</shader><name>normalStrength</name><type>float</type><value>0.52</value></param>
+          <param><shader>fragment</shader><name>fresnelPower</name><type>float</type><value>4.2</value></param>
+          <param><shader>fragment</shader><name>hdrMultiplier</name><type>float</type><value>0.48</value></param>
+          <param><shader>fragment</shader><name>reflectionStrength</name><type>float</type><value>0.36</value></param>
+          <param>
+            <shader>fragment</shader><name>albedoMap</name><type>texture</type>
+            <value>materials/textures/blinn1SG_baseColor_gazebo_opaque.png</value>
+          </param>
+          <param>
+            <shader>fragment</shader><name>bumpMap</name><type>texture</type>
+            <value>materials/textures/wave_normals.dds</value>
+          </param>
+          <param>
+            <shader>fragment</shader><name>cubeMap</name><type>texture_cube</type>
+            <value>materials/textures/skybox_lowres.dds</value><arg>1</arg>
+          </param>
+        </plugin>
+      </visual>
+    </link>
+  </model>
+</sdf>
