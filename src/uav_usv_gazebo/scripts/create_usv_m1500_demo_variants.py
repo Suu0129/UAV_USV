@@ -280,6 +280,8 @@ def generate_model(source_name, target_name):
         mass.text = number(float(mass.text) * mass_factor)
     for max_thrust in model.findall(".//plugin/max_thrust_cmd"):
         max_thrust.text = number(float(max_thrust.text) * mass_factor)
+    for min_thrust in model.findall(".//plugin/min_thrust_cmd"):
+        min_thrust.text = number(float(min_thrust.text) * mass_factor)
     for tag in ("xDotU", "yDotV", "zDotW", "xU", "xUabsU",
                 "yV", "yVabsV", "zW", "zWabsW"):
         for coefficient in model.findall(f".//plugin/{tag}"):

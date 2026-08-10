@@ -307,13 +307,13 @@
     <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
       <joint_name>left_thruster_joint</joint_name>
       <thrust_coefficient>0.004422</thrust_coefficient><fluid_density>1000</fluid_density><propeller_diameter>0.116</propeller_diameter>
-      <velocity_control>true</velocity_control><max_thrust_cmd>80</max_thrust_cmd>
+      <velocity_control>true</velocity_control><min_thrust_cmd>-80</min_thrust_cmd><max_thrust_cmd>80</max_thrust_cmd>
       <namespace>USV_M15001</namespace><topic>left_thruster_cmd</topic>
     </plugin>
     <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
       <joint_name>right_thruster_joint</joint_name>
       <thrust_coefficient>0.004422</thrust_coefficient><fluid_density>1000</fluid_density><propeller_diameter>0.116</propeller_diameter>
-      <velocity_control>true</velocity_control><max_thrust_cmd>80</max_thrust_cmd>
+      <velocity_control>true</velocity_control><min_thrust_cmd>-80</min_thrust_cmd><max_thrust_cmd>80</max_thrust_cmd>
       <namespace>USV_M15001</namespace><topic>right_thruster_cmd</topic>
     </plugin>
     <plugin filename="gz-sim-hydrodynamics-system" name="gz::sim::systems::Hydrodynamics">

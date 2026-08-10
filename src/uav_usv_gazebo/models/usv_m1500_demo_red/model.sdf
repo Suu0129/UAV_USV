@@ -1281,6 +1281,7 @@
       <fluid_density>1000</fluid_density>
       <propeller_diameter>0.696</propeller_diameter>
       <velocity_control>true</velocity_control>
+      <min_thrust_cmd>-17280</min_thrust_cmd>
       <max_thrust_cmd>17280</max_thrust_cmd>
       <namespace>USV_M15002</namespace>
       <topic>left_thruster_cmd</topic>
@@ -1291,6 +1292,7 @@
       <fluid_density>1000</fluid_density>
       <propeller_diameter>0.696</propeller_diameter>
       <velocity_control>true</velocity_control>
+      <min_thrust_cmd>-17280</min_thrust_cmd>
       <max_thrust_cmd>17280</max_thrust_cmd>
       <namespace>USV_M15002</namespace>
       <topic>right_thruster_cmd</topic>
