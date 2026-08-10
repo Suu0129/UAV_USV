@@ -15,6 +15,7 @@ pkg_check_modules(GZ_RENDERING REQUIRED gz-rendering8)
 function(add_gz_system_plugin target source)
   add_library(${target} SHARED ${source})
   target_include_directories(${target} PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${GZ_SIM_INCLUDE_DIRS}
     ${GZ_PLUGIN_INCLUDE_DIRS}
     ${GZ_MATH_INCLUDE_DIRS}
@@ -38,6 +39,7 @@ function(add_gz_system_plugin target source)
 endfunction()
 
 add_gz_system_plugin(BoatWaveFollower plugins/BoatWaveFollower.cc)
+add_gz_system_plugin(USVWaveBuoyancyPlugin plugins/USVWaveBuoyancyPlugin.cc)
 add_gz_system_plugin(DroneDeckFollower plugins/DroneDeckFollower.cc)
 add_gz_system_plugin(VisualPoseFollower plugins/VisualPoseFollower.cc)
 add_gz_system_plugin(RandomVesselMotion plugins/RandomVesselMotion.cc)
@@ -124,6 +126,7 @@ target_link_libraries(VrxWavefieldPublisher PRIVATE
 
 install(TARGETS
   BoatWaveFollower
+  USVWaveBuoyancyPlugin
   DroneDeckFollower
   VisualPoseFollower
   RandomVesselMotion
@@ -140,6 +143,7 @@ install(PROGRAMS
   tools/prepare_fleet_mid360.py
   tools/run_vrx_water_preview.sh
   tools/sync_to_px4.sh
+  scripts/usv_m1500_diff_thruster_controller.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
@@ -147,6 +151,7 @@ install(DIRECTORY
   models
   worlds
   config
+  launch
   DESTINATION share/${PROJECT_NAME}
 )
 

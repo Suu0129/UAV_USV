@@ -51,8 +51,10 @@
           </shader>
           <param><shader>vertex</shader><name>bumpScale0</name><type>float_array</type><value>12 7</value></param>
           <param><shader>vertex</shader><name>bumpScale1</name><type>float_array</type><value>5 11</value></param>
-          <param><shader>vertex</shader><name>bumpSpeed0</name><type>float_array</type><value>0.045 0.024</value></param>
-          <param><shader>vertex</shader><name>bumpSpeed1</name><type>float_array</type><value>-0.018 -0.032</value></param>
+          <!-- Calm bay motion: both normal layers run at about 45% of the
+               previous speed. Geometry, colour and wave strength are kept. -->
+          <param><shader>vertex</shader><name>bumpSpeed0</name><type>float_array</type><value>0.020 0.011</value></param>
+          <param><shader>vertex</shader><name>bumpSpeed1</name><type>float_array</type><value>-0.008 -0.014</value></param>
           <param><shader>vertex</shader><name>camera_position_object_space</name></param>
           <param><shader>vertex</shader><name>worldviewproj_matrix</name></param>
           <param><shader>vertex</shader><name>t</name><value>TIME</value></param>

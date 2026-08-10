@@ -34,10 +34,7 @@
     <scene><grid>false</grid><ambient>0.75 0.78 0.82 1</ambient><background>0.82 0.9 0.96 1</background><shadows>true</shadows></scene>
     <spherical_coordinates><surface_model>EARTH_WGS84</surface_model><world_frame_orientation>ENU</world_frame_orientation><latitude_deg>47.397971057728974</latitude_deg><longitude_deg>8.5461637398001464</longitude_deg><elevation>0</elevation><heading_deg>0</heading_deg></spherical_coordinates>
 
-    <!-- Keep the physical support plane collision-only. -->
-    <model name="ocean_plane"><static>true</static><link name="ocean_link">
-      <collision name="ocean_collision"><geometry><plane><normal>0 0 1</normal><size>1050 900</size></plane></geometry></collision>
-    </link></model>
+    <!-- No hard water collision: USV buoyancy is applied at hull points. -->
     <!-- The only visible sea is one real Sketchfab Ocean Wave - w/Maya frame.
          Its single visual uses two-direction animated normal-map ripples. Its
          XY footprint extends beyond the map, Z stays within 0.40 m, and the

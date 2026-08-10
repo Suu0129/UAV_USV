@@ -1225,16 +1225,64 @@
       <parent>base_link</parent>
       <child>right_esc</child>
     </joint>
-    <plugin filename="libBoatWaveFollower.so" name="gz::sim::systems::BoatWaveFollower">
-      <!-- Wave pose remains visual/vertical only.  Planar cmd_vel integration
-           is intentionally disabled so it cannot mask the physical thrust. -->
-      <heave_amplitude>0.025</heave_amplitude>
-      <roll_amplitude>0.012</roll_amplitude>
-      <pitch_amplitude>0.010</pitch_amplitude>
-      <primary_frequency>0.75</primary_frequency>
-      <secondary_frequency>1.20</secondary_frequency>
-      <wave_number_x>0.20</wave_number_x>
-      <wave_number_y>0.14</wave_number_y>
+    <plugin filename="libUSVWaveBuoyancyPlugin.so" name="gz::sim::systems::USVWaveBuoyancyPlugin">
+      <!-- Eight force application points approximate the two displacement
+           hulls. The plugin samples three analytic waves and never writes a
+           pose command, so stern thrust and shoreline collisions remain
+           physical. The sea visual is similar, but not height-identical. -->
+      <link_name>base_link</link_name>
+      <sea_level>0.015</sea_level>
+      <water_density>1000</water_density>
+      <gravity>9.8</gravity>
+      <total_mass>7560</total_mass>
+      <equilibrium_depth>0.6</equilibrium_depth>
+      <max_submerge_depth>0.9</max_submerge_depth>
+      <wave_ramp_time>8.0</wave_ramp_time>
+      <linear_damping>4320 10800 64800</linear_damping>
+      <angular_damping>777600 777600 116640</angular_damping>
+      <wave>
+        <amplitude>0.3</amplitude>
+        <wavelength>60</wavelength>
+        <speed>0.36</speed>
+        <direction>1.0 0.3</direction>
+      </wave>
+      <wave>
+        <amplitude>0.15</amplitude>
+        <wavelength>30</wavelength>
+        <speed>0.45</speed>
+        <direction>-0.4 1.0</direction>
+      </wave>
+      <wave>
+        <amplitude>0.075</amplitude>
+        <wavelength>15</wavelength>
+        <speed>0.54</speed>
+        <direction>0.7 -0.5</direction>
+      </wave>
+      <buoyancy_point name="front_left">
+        <pose>3.3 2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <buoyancy_point name="mid_left_1">
+        <pose>0.9 2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <buoyancy_point name="mid_left_2">
+        <pose>-1.2 2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <buoyancy_point name="rear_left">
+        <pose>-3.6 2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <buoyancy_point name="front_right">
+        <pose>3.3 -2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <buoyancy_point name="mid_right_1">
+        <pose>0.9 -2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <buoyancy_point name="mid_right_2">
+        <pose>-1.2 -2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <buoyancy_point name="rear_right">
+        <pose>-3.6 -2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <enable_debug>false</enable_debug>
     </plugin>
     <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
       <joint_name>left_thruster_joint</joint_name>

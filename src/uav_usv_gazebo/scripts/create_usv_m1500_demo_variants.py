@@ -282,6 +282,28 @@ def generate_model(source_name, target_name):
         max_thrust.text = number(float(max_thrust.text) * mass_factor)
     for min_thrust in model.findall(".//plugin/min_thrust_cmd"):
         min_thrust.text = number(float(min_thrust.text) * mass_factor)
+    for total_mass in model.findall(
+            ".//plugin[@filename='libUSVWaveBuoyancyPlugin.so']/total_mass"):
+        total_mass.text = number(float(total_mass.text) * mass_factor)
+    for tag in ("equilibrium_depth", "max_submerge_depth"):
+        for value in model.findall(
+                ".//plugin[@filename='libUSVWaveBuoyancyPlugin.so']/" + tag):
+            value.text = number(
+                float(value.text) * EFFECTIVE_SCENE_SCALE)
+    for tag in ("amplitude", "wavelength"):
+        for value in model.findall(
+                ".//plugin[@filename='libUSVWaveBuoyancyPlugin.so']/wave/" +
+                tag):
+            value.text = number(
+                float(value.text) * EFFECTIVE_SCENE_SCALE)
+    for damping in model.findall(
+            ".//plugin[@filename='libUSVWaveBuoyancyPlugin.so']/"
+            "linear_damping"):
+        damping.text = scale_values(damping.text, 3, mass_factor)
+    for damping in model.findall(
+            ".//plugin[@filename='libUSVWaveBuoyancyPlugin.so']/"
+            "angular_damping"):
+        damping.text = scale_values(damping.text, 3, inertia_factor)
     for tag in ("xDotU", "yDotV", "zDotW", "xU", "xUabsU",
                 "yV", "yVabsV", "zW", "zWabsW"):
         for coefficient in model.findall(f".//plugin/{tag}"):
