@@ -9,6 +9,12 @@ install(PROGRAMS
   RENAME usv_fleet_agent
 )
 
+install(PROGRAMS
+  scripts/usv_cmd_vel_adapter.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME usv_cmd_vel_adapter
+)
+
 install(FILES README.md DESTINATION share/${PROJECT_NAME})
 
 ament_package()
