@@ -1,0 +1,1382 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.10">
+  <model name="usv_m1500_demo_green" canonical_link="base_link">
+    <!-- Uniform 6x scale generated from usv_m1500_green (4x existing scene baseline x 1.5 requested enlargement); do not edit by hand. -->
+    <!-- USV-M1500: 1.5 x 1.1 x 0.6 m, 35 kg, 30 kg payload,
+         24 V, two 800 W motors, 2 m/s reference speed.
+         +x bow, +y port, +z upward. -->
+    <static>false</static>
+    <self_collide>false</self_collide>
+    <link name="base_link">
+      <gravity>false</gravity>
+      <inertial>
+        <mass>6825.6</mass>
+        <inertia>
+          <ixx>26127.36</ixx>
+          <iyy>47044.8</iyy>
+          <izz>69517.44</izz>
+        </inertia>
+      </inertial>
+      <!-- Physics stays primitive; the Blender mesh is visual only. -->
+      <collision name="left_hull_collision">
+        <pose>0 2.4 0.06 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>8.7 1.44 1.68</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="right_hull_collision">
+        <pose>0 -2.4 0.06 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>8.7 1.44 1.68</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="center_deck_collision">
+        <pose>-0.24 0 1.2 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>5.04 3.84 0.48</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="cabin_collision">
+        <pose>-0.33 0 1.74 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.64 1.92 0.72</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="catamaran_hull_visual">
+        <geometry>
+          <mesh>
+            <uri>model://usv_m1500_sensor_boat/meshes/usv_m1500_catamaran_hull.dae</uri>
+            <scale>6 6 6</scale>
+          </mesh>
+        </geometry>
+        <!-- Preserve the Collada sub-materials: aluminum, hatch seams,
+             fasteners and black handles must not be flattened to one colour. -->
+      </visual>
+      <!-- Only these narrow parts change colour in fleet variants. -->
+      <visual name="fleet_port_stripe">
+        <pose>-0.48 3.282 0.45 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>3.36 0.036 0.132</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.025 0.32 0.12 1</ambient>
+          <diffuse>0.05 0.78 0.25 1</diffuse>
+        </material>
+      </visual>
+      <visual name="fleet_starboard_stripe">
+        <pose>-0.48 -3.282 0.45 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>3.36 0.036 0.132</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.025 0.32 0.12 1</ambient>
+          <diffuse>0.05 0.78 0.25 1</diffuse>
+        </material>
+      </visual>
+      <visual name="fleet_id_plate">
+        <pose>-0.66 0 2.064 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.63 0.516 0.048</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.025 0.32 0.12 1</ambient>
+          <diffuse>0.05 0.78 0.25 1</diffuse>
+        </material>
+      </visual>
+      <!-- Seven-segment fleet number 03; visual only. -->
+      <visual name="fleet_number_0_a">
+        <pose>-0.534 0.132 2.091 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.036 0.156 0.018</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.58 0.60 1</ambient>
+          <diffuse>0.92 0.94 0.95 1</diffuse>
+          <specular>0.18 0.20 0.22 1</specular>
+        </material>
+      </visual>
+      <visual name="fleet_number_0_b">
+        <pose>-0.597 0.054 2.091 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.126 0.036 0.018</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.58 0.60 1</ambient>
+          <diffuse>0.92 0.94 0.95 1</diffuse>
+          <specular>0.18 0.20 0.22 1</specular>
+        </material>
+      </visual>
+      <visual name="fleet_number_0_c">
+        <pose>-0.723 0.054 2.091 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.126 0.036 0.018</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.58 0.60 1</ambient>
+          <diffuse>0.92 0.94 0.95 1</diffuse>
+          <specular>0.18 0.20 0.22 1</specular>
+        </material>
+      </visual>
+      <visual name="fleet_number_0_d">
+        <pose>-0.786 0.132 2.091 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.036 0.156 0.018</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.58 0.60 1</ambient>
+          <diffuse>0.92 0.94 0.95 1</diffuse>
+          <specular>0.18 0.20 0.22 1</specular>
+        </material>
+      </visual>
+      <visual name="fleet_number_0_e">
+        <pose>-0.723 0.21 2.091 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.126 0.036 0.018</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.58 0.60 1</ambient>
+          <diffuse>0.92 0.94 0.95 1</diffuse>
+          <specular>0.18 0.20 0.22 1</specular>
+        </material>
+      </visual>
+      <visual name="fleet_number_0_f">
+        <pose>-0.597 0.21 2.091 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.126 0.036 0.018</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.58 0.60 1</ambient>
+          <diffuse>0.92 0.94 0.95 1</diffuse>
+          <specular>0.18 0.20 0.22 1</specular>
+        </material>
+      </visual>
+      <visual name="fleet_number_1_a">
+        <pose>-0.534 -0.132 2.091 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.036 0.156 0.018</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.58 0.60 1</ambient>
+          <diffuse>0.92 0.94 0.95 1</diffuse>
+          <specular>0.18 0.20 0.22 1</specular>
+        </material>
+      </visual>
+      <visual name="fleet_number_1_b">
+        <pose>-0.597 -0.21 2.091 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.126 0.036 0.018</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.58 0.60 1</ambient>
+          <diffuse>0.92 0.94 0.95 1</diffuse>
+          <specular>0.18 0.20 0.22 1</specular>
+        </material>
+      </visual>
+      <visual name="fleet_number_1_c">
+        <pose>-0.723 -0.21 2.091 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.126 0.036 0.018</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.58 0.60 1</ambient>
+          <diffuse>0.92 0.94 0.95 1</diffuse>
+          <specular>0.18 0.20 0.22 1</specular>
+        </material>
+      </visual>
+      <visual name="fleet_number_1_d">
+        <pose>-0.786 -0.132 2.091 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.036 0.156 0.018</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.58 0.60 1</ambient>
+          <diffuse>0.92 0.94 0.95 1</diffuse>
+          <specular>0.18 0.20 0.22 1</specular>
+        </material>
+      </visual>
+      <visual name="fleet_number_1_g">
+        <pose>-0.66 -0.132 2.091 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.036 0.156 0.018</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.58 0.60 1</ambient>
+          <diffuse>0.92 0.94 0.95 1</diffuse>
+          <specular>0.18 0.20 0.22 1</specular>
+        </material>
+      </visual>
+      <sensor name="imu_sensor" type="imu">
+        <pose>0 -0.48 2.04 0 0 0</pose>
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/USV_M15003/imu</topic>
+      </sensor>
+    </link>
+    <!-- Port-side 800 W stern thruster.  The link frame follows the vessel
+         frame, while each cylindrical geometry is rotated so its shaft is
+         parallel to +x.  This keeps the bracket vertical and the thrust axis
+         explicit for the Thruster system. -->
+    <link name="left_thruster_link">
+      <pose relative_to="base_link">-4.2 2.28 0.12 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>64.8</mass>
+        <inertia>
+          <ixx>4.6656</ixx>
+          <iyy>6.2208</iyy>
+          <izz>6.2208</izz>
+        </inertia>
+      </inertial>
+      <collision name="left_thruster_collision">
+        <pose>0 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.36</radius>
+            <length>0.84</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="left_thruster_mount_collision">
+        <pose>0.15 0 0.54 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.3 0.42 0.72</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="left_thruster_body">
+        <pose>0 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.33</radius>
+            <length>0.84</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.012 0.014 0.016 1</ambient>
+          <diffuse>0.045 0.050 0.055 1</diffuse>
+          <specular>0.30 0.32 0.34 1</specular>
+        </material>
+      </visual>
+      <visual name="left_intake_collar">
+        <pose>0.384 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.36</radius>
+            <length>0.096</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.018 0.021 0.024 1</ambient>
+          <diffuse>0.065 0.072 0.080 1</diffuse>
+          <specular>0.30 0.32 0.34 1</specular>
+        </material>
+      </visual>
+      <visual name="left_nozzle_ring">
+        <pose>-0.432 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.384</radius>
+            <length>0.084</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.025 0.028 0.032 1</ambient>
+          <diffuse>0.08 0.09 0.10 1</diffuse>
+          <specular>0.34 0.36 0.38 1</specular>
+        </material>
+      </visual>
+      <visual name="left_thruster_mount">
+        <pose>0.15 0 0.54 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.3 0.42 0.72</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.012 0.014 0.016 1</ambient>
+          <diffuse>0.040 0.045 0.050 1</diffuse>
+        </material>
+      </visual>
+      <visual name="left_mount_cap">
+        <pose>0.15 0 0.912 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.63 0.51 0.108</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.018 0.020 0.023 1</ambient>
+          <diffuse>0.060 0.065 0.072 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="left_thruster_mount_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>left_thruster_link</child>
+    </joint>
+    <link name="left_propeller_link">
+      <pose relative_to="base_link">-4.752 2.28 0.12 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>21.6</mass>
+        <inertia>
+          <ixx>1.08864</ixx>
+          <iyy>0.7776</iyy>
+          <izz>0.7776</izz>
+        </inertia>
+      </inertial>
+      <collision name="left_propeller_collision">
+        <pose>0 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.324</radius>
+            <length>0.096</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="left_propeller_hub">
+        <pose>0 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.09</radius>
+            <length>0.156</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.055 0.058 0.062 1</ambient>
+          <diffuse>0.16 0.17 0.18 1</diffuse>
+          <specular>0.45 0.47 0.49 1</specular>
+        </material>
+      </visual>
+      <visual name="left_propeller_blade_1">
+        <pose>0 0.18 0 0 0 0</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.024 0.18 0.06</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>0.035 0.038 0.042 1</ambient>
+          <diffuse>0.11 0.12 0.13 1</diffuse>
+          <specular>0.38 0.40 0.42 1</specular>
+        </material>
+      </visual>
+      <visual name="left_propeller_blade_2">
+        <pose>0 -0.09 0.155886 2.0943951 0 0</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.024 0.18 0.06</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>0.035 0.038 0.042 1</ambient>
+          <diffuse>0.11 0.12 0.13 1</diffuse>
+          <specular>0.38 0.40 0.42 1</specular>
+        </material>
+      </visual>
+      <visual name="left_propeller_blade_3">
+        <pose>0 -0.09 -0.155886 4.1887902 0 0</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.024 0.18 0.06</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>0.035 0.038 0.042 1</ambient>
+          <diffuse>0.11 0.12 0.13 1</diffuse>
+          <specular>0.38 0.40 0.42 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="left_thruster_joint" type="revolute">
+      <parent>left_thruster_link</parent>
+      <child>left_propeller_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <effort>100</effort>
+          <velocity>300</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.02</damping>
+          <friction>0.01</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <!-- Starboard-side 800 W stern thruster. -->
+    <link name="right_thruster_link">
+      <pose relative_to="base_link">-4.2 -2.28 0.12 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>64.8</mass>
+        <inertia>
+          <ixx>4.6656</ixx>
+          <iyy>6.2208</iyy>
+          <izz>6.2208</izz>
+        </inertia>
+      </inertial>
+      <collision name="right_thruster_collision">
+        <pose>0 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.36</radius>
+            <length>0.84</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="right_thruster_mount_collision">
+        <pose>0.15 0 0.54 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.3 0.42 0.72</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="right_thruster_body">
+        <pose>0 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.33</radius>
+            <length>0.84</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.012 0.014 0.016 1</ambient>
+          <diffuse>0.045 0.050 0.055 1</diffuse>
+          <specular>0.30 0.32 0.34 1</specular>
+        </material>
+      </visual>
+      <visual name="right_intake_collar">
+        <pose>0.384 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.36</radius>
+            <length>0.096</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.018 0.021 0.024 1</ambient>
+          <diffuse>0.065 0.072 0.080 1</diffuse>
+          <specular>0.30 0.32 0.34 1</specular>
+        </material>
+      </visual>
+      <visual name="right_nozzle_ring">
+        <pose>-0.432 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.384</radius>
+            <length>0.084</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.025 0.028 0.032 1</ambient>
+          <diffuse>0.08 0.09 0.10 1</diffuse>
+          <specular>0.34 0.36 0.38 1</specular>
+        </material>
+      </visual>
+      <visual name="right_thruster_mount">
+        <pose>0.15 0 0.54 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.3 0.42 0.72</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.012 0.014 0.016 1</ambient>
+          <diffuse>0.040 0.045 0.050 1</diffuse>
+        </material>
+      </visual>
+      <visual name="right_mount_cap">
+        <pose>0.15 0 0.912 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.63 0.51 0.108</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.018 0.020 0.023 1</ambient>
+          <diffuse>0.060 0.065 0.072 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="right_thruster_mount_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>right_thruster_link</child>
+    </joint>
+    <link name="right_propeller_link">
+      <pose relative_to="base_link">-4.752 -2.28 0.12 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>21.6</mass>
+        <inertia>
+          <ixx>1.08864</ixx>
+          <iyy>0.7776</iyy>
+          <izz>0.7776</izz>
+        </inertia>
+      </inertial>
+      <collision name="right_propeller_collision">
+        <pose>0 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.324</radius>
+            <length>0.096</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="right_propeller_hub">
+        <pose>0 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.09</radius>
+            <length>0.156</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.055 0.058 0.062 1</ambient>
+          <diffuse>0.16 0.17 0.18 1</diffuse>
+          <specular>0.45 0.47 0.49 1</specular>
+        </material>
+      </visual>
+      <visual name="right_propeller_blade_1">
+        <pose>0 0.18 0 0 0 0</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.024 0.18 0.06</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>0.035 0.038 0.042 1</ambient>
+          <diffuse>0.11 0.12 0.13 1</diffuse>
+          <specular>0.38 0.40 0.42 1</specular>
+        </material>
+      </visual>
+      <visual name="right_propeller_blade_2">
+        <pose>0 -0.09 0.155886 2.0943951 0 0</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.024 0.18 0.06</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>0.035 0.038 0.042 1</ambient>
+          <diffuse>0.11 0.12 0.13 1</diffuse>
+          <specular>0.38 0.40 0.42 1</specular>
+        </material>
+      </visual>
+      <visual name="right_propeller_blade_3">
+        <pose>0 -0.09 -0.155886 4.1887902 0 0</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.024 0.18 0.06</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>0.035 0.038 0.042 1</ambient>
+          <diffuse>0.11 0.12 0.13 1</diffuse>
+          <specular>0.38 0.40 0.42 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="right_thruster_joint" type="revolute">
+      <parent>right_thruster_link</parent>
+      <child>right_propeller_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <effort>100</effort>
+          <velocity>300</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.02</damping>
+          <friction>0.01</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="pixhawk6c_mini">
+      <!-- Compact controller, seated inside the central electronics cabin. -->
+      <pose relative_to="base_link">0.36 -0.33 1.71 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>21.6</mass>
+        <inertia>
+          <ixx>0.1298592</ixx>
+          <iyy>0.2589408</iyy>
+          <izz>0.3367008</izz>
+        </inertia>
+      </inertial>
+      <collision name="pixhawk_collision">
+        <geometry>
+          <box>
+            <size>0.36 0.24 0.12</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="pixhawk_body">
+        <geometry>
+          <box>
+            <size>0.36 0.24 0.12</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.01 0.01 0.012 1</ambient>
+          <diffuse>0.035 0.035 0.04 1</diffuse>
+          <specular>0.10 0.10 0.11 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="pixhawk_mount" type="fixed">
+      <parent>base_link</parent>
+      <child>pixhawk6c_mini</child>
+    </joint>
+    <link name="jetson_orin_nano">
+      <!-- The Orin module remains visible through the cabin opening without
+           dominating the 1.5 m hull. -->
+      <pose relative_to="base_link">-0.24 0.33 1.71 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>64.8</mass>
+        <inertia>
+          <ixx>0.902016</ixx>
+          <iyy>1.656288</iyy>
+          <izz>2.395008</izz>
+        </inertia>
+      </inertial>
+      <collision name="jetson_collision">
+        <geometry>
+          <box>
+            <size>0.54 0.39 0.12</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="jetson_body">
+        <geometry>
+          <box>
+            <size>0.54 0.39 0.12</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.010 0.055 0.025 1</ambient>
+          <diffuse>0.022 0.13 0.055 1</diffuse>
+        </material>
+      </visual>
+      <visual name="jetson_heatsink">
+        <pose>0 0 0.096 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.48 0.33 0.072</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.20 0.21 0.22 1</diffuse>
+          <specular>0.25 0.25 0.26 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="jetson_mount" type="fixed">
+      <parent>base_link</parent>
+      <child>jetson_orin_nano</child>
+    </joint>
+    <link name="rtk_um982">
+      <pose relative_to="base_link">-0.96 0 1.71 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>21.6</mass>
+        <inertia>
+          <ixx>0.1524096</ixx>
+          <iyy>0.2947104</iyy>
+          <izz>0.4051296</izz>
+        </inertia>
+      </inertial>
+      <collision name="um982_collision">
+        <geometry>
+          <box>
+            <size>0.39 0.27 0.108</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="um982_body">
+        <geometry>
+          <box>
+            <size>0.39 0.27 0.108</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.07 0.075 0.08 1</ambient>
+          <diffuse>0.17 0.18 0.19 1</diffuse>
+          <specular>0.20 0.21 0.22 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="um982_mount" type="fixed">
+      <parent>base_link</parent>
+      <child>rtk_um982</child>
+    </joint>
+    <link name="rtk_antenna_left">
+      <!-- Dual BT-560 antennas form a 0.80 m heading baseline and are mounted
+           directly above the aft hull hatches. -->
+      <pose relative_to="base_link">-2.1 2.4 1.74 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>17.28</mass>
+        <inertia>
+          <ixx>0.1500768</ixx>
+          <iyy>0.1500768</iyy>
+          <izz>0.279936</izz>
+        </inertia>
+      </inertial>
+      <collision name="left_bt560_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.18</radius>
+            <length>0.084</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="left_bt560_disk">
+        <geometry>
+          <cylinder>
+            <radius>0.18</radius>
+            <length>0.084</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.62 0.63 0.62 1</ambient>
+          <diffuse>0.84 0.85 0.83 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="left_bt560_stem">
+        <pose>0 0 -0.345 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.03</radius>
+            <length>0.63</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.015 0.017 0.02 1</ambient>
+          <diffuse>0.05 0.055 0.06 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="gps_navsat" type="navsat">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <topic>/USV_M15003/gps/fix</topic>
+      </sensor>
+    </link>
+    <joint name="left_rtk_mount" type="fixed">
+      <parent>base_link</parent>
+      <child>rtk_antenna_left</child>
+    </joint>
+    <link name="rtk_antenna_right">
+      <pose relative_to="base_link">-2.1 -2.4 1.74 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>17.28</mass>
+        <inertia>
+          <ixx>0.1500768</ixx>
+          <iyy>0.1500768</iyy>
+          <izz>0.279936</izz>
+        </inertia>
+      </inertial>
+      <collision name="right_bt560_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.18</radius>
+            <length>0.084</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="right_bt560_disk">
+        <geometry>
+          <cylinder>
+            <radius>0.18</radius>
+            <length>0.084</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.62 0.63 0.62 1</ambient>
+          <diffuse>0.84 0.85 0.83 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="right_bt560_stem">
+        <pose>0 0 -0.345 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.03</radius>
+            <length>0.63</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.015 0.017 0.02 1</ambient>
+          <diffuse>0.05 0.055 0.06 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="rtk_navsat" type="navsat">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <topic>/USV_M15003/rtk/fix</topic>
+      </sensor>
+      <!-- /USV_M15003/rtk/heading is reserved for the dual-antenna estimator. -->
+    </link>
+    <joint name="right_rtk_mount" type="fixed">
+      <parent>base_link</parent>
+      <child>rtk_antenna_right</child>
+    </joint>
+    <link name="d435_camera">
+      <pose relative_to="base_link">2.04 0 1.8 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>43.2</mass>
+        <inertia>
+          <ixx>0.1687392</ixx>
+          <iyy>1.12752</iyy>
+          <izz>1.135296</izz>
+        </inertia>
+      </inertial>
+      <collision name="d435_collision">
+        <geometry>
+          <box>
+            <size>0.54 0.156 0.15</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="d435_body">
+        <geometry>
+          <box>
+            <size>0.54 0.156 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.01 0.012 0.014 1</ambient>
+          <diffuse>0.035 0.04 0.045 1</diffuse>
+          <specular>0.12 0.13 0.14 1</specular>
+        </material>
+      </visual>
+      <visual name="d435_left_lens">
+        <pose>0.282 0.051 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.033</radius>
+            <length>0.018</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.01 0.035 0.07 1</ambient>
+          <diffuse>0.02 0.08 0.18 1</diffuse>
+          <specular>0.25 0.28 0.32 1</specular>
+        </material>
+      </visual>
+      <visual name="d435_right_lens">
+        <pose>0.282 -0.051 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.033</radius>
+            <length>0.018</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.01 0.035 0.07 1</ambient>
+          <diffuse>0.02 0.08 0.18 1</diffuse>
+          <specular>0.25 0.28 0.32 1</specular>
+        </material>
+      </visual>
+      <visual name="d435_mount">
+        <pose>-0.15 0 -0.33 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.12 0.18 0.54</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.025 0.028 0.032 1</ambient>
+          <diffuse>0.07 0.075 0.08 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="d435_color" type="camera">
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <topic>/USV_M15003/d435/color/image_raw</topic>
+        <camera>
+          <camera_info_topic>/USV_M15003/d435/camera_info</camera_info_topic>
+          <horizontal_fov>1.22173</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>720</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>100</far>
+          </clip>
+        </camera>
+      </sensor>
+      <sensor name="d435_depth" type="depth_camera">
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <topic>/USV_M15003/d435/depth/image_raw</topic>
+        <camera>
+          <camera_info_topic>/USV_M15003/d435/depth/camera_info</camera_info_topic>
+          <horizontal_fov>1.51844</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>720</height>
+            <format>R_FLOAT32</format>
+          </image>
+          <clip>
+            <near>0.10</near>
+            <far>20</far>
+          </clip>
+          <depth_camera>
+            <output>depths</output>
+          </depth_camera>
+        </camera>
+      </sensor>
+    </link>
+    <joint name="d435_mount_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>d435_camera</child>
+    </joint>
+    <link name="lidar_mid360">
+      <pose relative_to="base_link">0.24 0 2.43 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>86.4</mass>
+        <inertia>
+          <ixx>1.601856</ixx>
+          <iyy>1.601856</iyy>
+          <izz>1.90512</izz>
+        </inertia>
+      </inertial>
+      <collision name="mid360_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.21</radius>
+            <length>0.3</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="mid360_mount">
+        <pose>0 0 -0.345 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.084</radius>
+            <length>0.45</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.025 0.028 0.032 1</ambient>
+          <diffuse>0.07 0.075 0.08 1</diffuse>
+        </material>
+      </visual>
+      <visual name="mid360_body">
+        <geometry>
+          <cylinder>
+            <radius>0.21</radius>
+            <length>0.3</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.025 0.028 0.032 1</ambient>
+          <diffuse>0.075 0.08 0.085 1</diffuse>
+          <specular>0.18 0.19 0.20 1</specular>
+        </material>
+      </visual>
+      <visual name="mid360_ring">
+        <pose>0 0 0.06 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.216</radius>
+            <length>0.06</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.01 0.11 0.12 1</ambient>
+          <diffuse>0.02 0.28 0.31 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="mid360_gpu_lidar" type="gpu_lidar">
+        <always_on>true</always_on>
+        <update_rate>15</update_rate>
+        <topic>/USV_M15003/lidar/points</topic>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>720</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159265</min_angle>
+              <max_angle>3.14159265</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>32</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.436332</min_angle>
+              <max_angle>0.436332</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.1</min>
+            <max>40</max>
+            <resolution>0.02</resolution>
+          </range>
+        </ray>
+      </sensor>
+      <sensor name="mid360_planar_scan" type="gpu_lidar">
+        <always_on>true</always_on>
+        <update_rate>15</update_rate>
+        <topic>/USV_M15003/scan</topic>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>720</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159265</min_angle>
+              <max_angle>3.14159265</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>1</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.1</min>
+            <max>40</max>
+            <resolution>0.02</resolution>
+          </range>
+        </ray>
+      </sensor>
+    </link>
+    <joint name="mid360_mount_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>lidar_mid360</child>
+    </joint>
+    <!-- Batteries and motor electronics remain separate physical links, but
+         are seated beneath the visible hatches instead of forming blocks on
+         top of the deck. -->
+    <link name="battery_left">
+      <pose relative_to="base_link">-1.2 2.43 0.48 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>108</mass>
+        <inertia>
+          <ixx>7.776</ixx>
+          <iyy>11.664</iyy>
+          <izz>15.552</izz>
+        </inertia>
+      </inertial>
+      <collision name="battery_left_collision">
+        <geometry>
+          <box>
+            <size>1.32 0.78 0.54</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="battery_left_body">
+        <geometry>
+          <box>
+            <size>1.32 0.78 0.54</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.022 0.025 1</ambient>
+          <diffuse>0.06 0.065 0.07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="battery_left_mount" type="fixed">
+      <parent>base_link</parent>
+      <child>battery_left</child>
+    </joint>
+    <link name="battery_right">
+      <pose relative_to="base_link">-1.2 -2.43 0.48 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>108</mass>
+        <inertia>
+          <ixx>7.776</ixx>
+          <iyy>11.664</iyy>
+          <izz>15.552</izz>
+        </inertia>
+      </inertial>
+      <collision name="battery_right_collision">
+        <geometry>
+          <box>
+            <size>1.32 0.78 0.54</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="battery_right_body">
+        <geometry>
+          <box>
+            <size>1.32 0.78 0.54</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.022 0.025 1</ambient>
+          <diffuse>0.06 0.065 0.07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="battery_right_mount" type="fixed">
+      <parent>base_link</parent>
+      <child>battery_right</child>
+    </joint>
+    <link name="t10_receiver">
+      <pose relative_to="base_link">-1.32 0 1.71 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>17.28</mass>
+        <inertia>
+          <ixx>0.15552</ixx>
+          <iyy>0.23328</iyy>
+          <izz>0.31104</izz>
+        </inertia>
+      </inertial>
+      <collision name="receiver_collision">
+        <geometry>
+          <box>
+            <size>0.42 0.27 0.15</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="receiver_body">
+        <geometry>
+          <box>
+            <size>0.42 0.27 0.15</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.025 0.025 0.028 1</ambient>
+          <diffuse>0.07 0.07 0.075 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="receiver_mount" type="fixed">
+      <parent>base_link</parent>
+      <child>t10_receiver</child>
+    </joint>
+    <link name="left_esc">
+      <pose relative_to="base_link">-1.14 0.54 1.71 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>28.08</mass>
+        <inertia>
+          <ixx>0.31104</ixx>
+          <iyy>0.46656</iyy>
+          <izz>0.62208</izz>
+        </inertia>
+      </inertial>
+      <collision name="left_esc_collision">
+        <geometry>
+          <box>
+            <size>0.54 0.33 0.18</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="left_esc_body">
+        <geometry>
+          <box>
+            <size>0.54 0.33 0.18</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.03 0.035 0.04 1</ambient>
+          <diffuse>0.09 0.10 0.11 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="left_esc_mount" type="fixed">
+      <parent>base_link</parent>
+      <child>left_esc</child>
+    </joint>
+    <link name="right_esc">
+      <pose relative_to="base_link">-1.14 -0.54 1.71 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>28.08</mass>
+        <inertia>
+          <ixx>0.31104</ixx>
+          <iyy>0.46656</iyy>
+          <izz>0.62208</izz>
+        </inertia>
+      </inertial>
+      <collision name="right_esc_collision">
+        <geometry>
+          <box>
+            <size>0.54 0.33 0.18</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="right_esc_body">
+        <geometry>
+          <box>
+            <size>0.54 0.33 0.18</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.03 0.035 0.04 1</ambient>
+          <diffuse>0.09 0.10 0.11 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="right_esc_mount" type="fixed">
+      <parent>base_link</parent>
+      <child>right_esc</child>
+    </joint>
+    <plugin filename="libUSVWaveBuoyancyPlugin.so" name="gz::sim::systems::USVWaveBuoyancyPlugin">
+      <!-- Eight force application points approximate the two displacement
+           hulls. The plugin samples three analytic waves and never writes a
+           pose command, so stern thrust and shoreline collisions remain
+           physical. The sea visual is similar, but not height-identical. -->
+      <link_name>base_link</link_name>
+      <sea_level>0.015</sea_level>
+      <water_density>1000</water_density>
+      <gravity>9.8</gravity>
+      <total_mass>7560</total_mass>
+      <equilibrium_depth>0.6</equilibrium_depth>
+      <max_submerge_depth>0.9</max_submerge_depth>
+      <wave_ramp_time>8.0</wave_ramp_time>
+      <linear_damping>4320 10800 64800</linear_damping>
+      <angular_damping>777600 777600 116640</angular_damping>
+      <wave>
+        <amplitude>0.3</amplitude>
+        <wavelength>60</wavelength>
+        <speed>0.36</speed>
+        <direction>1.0 0.3</direction>
+      </wave>
+      <wave>
+        <amplitude>0.15</amplitude>
+        <wavelength>30</wavelength>
+        <speed>0.45</speed>
+        <direction>-0.4 1.0</direction>
+      </wave>
+      <wave>
+        <amplitude>0.075</amplitude>
+        <wavelength>15</wavelength>
+        <speed>0.54</speed>
+        <direction>0.7 -0.5</direction>
+      </wave>
+      <buoyancy_point name="front_left">
+        <pose>3.3 2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <buoyancy_point name="mid_left_1">
+        <pose>0.9 2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <buoyancy_point name="mid_left_2">
+        <pose>-1.2 2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <buoyancy_point name="rear_left">
+        <pose>-3.6 2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <buoyancy_point name="front_right">
+        <pose>3.3 -2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <buoyancy_point name="mid_right_1">
+        <pose>0.9 -2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <buoyancy_point name="mid_right_2">
+        <pose>-1.2 -2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <buoyancy_point name="rear_right">
+        <pose>-3.6 -2.28 -0.6 0 0 0</pose>
+      </buoyancy_point>
+      <enable_debug>false</enable_debug>
+    </plugin>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <joint_name>left_thruster_joint</joint_name>
+      <thrust_coefficient>0.004422</thrust_coefficient>
+      <fluid_density>1000</fluid_density>
+      <propeller_diameter>0.696</propeller_diameter>
+      <velocity_control>true</velocity_control>
+      <min_thrust_cmd>-17280</min_thrust_cmd>
+      <max_thrust_cmd>17280</max_thrust_cmd>
+      <namespace>USV_M15003</namespace>
+      <topic>left_thruster_cmd</topic>
+    </plugin>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <joint_name>right_thruster_joint</joint_name>
+      <thrust_coefficient>0.004422</thrust_coefficient>
+      <fluid_density>1000</fluid_density>
+      <propeller_diameter>0.696</propeller_diameter>
+      <velocity_control>true</velocity_control>
+      <min_thrust_cmd>-17280</min_thrust_cmd>
+      <max_thrust_cmd>17280</max_thrust_cmd>
+      <namespace>USV_M15003</namespace>
+      <topic>right_thruster_cmd</topic>
+    </plugin>
+    <plugin filename="gz-sim-hydrodynamics-system" name="gz::sim::systems::Hydrodynamics">
+      <link_name>base_link</link_name>
+      <!-- Conservative planar water resistance prevents unbounded surge and
+           yaw while leaving the existing heave / roll / pitch wave motion. -->
+      <xDotU>0</xDotU>
+      <yDotV>0</yDotV>
+      <zDotW>0</zDotW>
+      <kDotP>0</kDotP>
+      <mDotQ>0</mDotQ>
+      <nDotR>0</nDotR>
+      <xU>-5400</xU>
+      <xUabsU>-1728</xUabsU>
+      <yV>-17280</yV>
+      <yVabsV>-8640</yVabsV>
+      <zW>0</zW>
+      <zWabsW>0</zWabsW>
+      <kP>0</kP>
+      <kPabsP>0</kPabsP>
+      <mQ>0</mQ>
+      <mQabsQ>0</mQabsQ>
+      <nR>-155520</nR>
+      <nRabsR>-93312</nRabsR>
+    </plugin>
+    <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+      <publish_model_pose>true</publish_model_pose>
+      <publish_link_pose>true</publish_link_pose>
+      <publish_collision_pose>false</publish_collision_pose>
+      <publish_visual_pose>false</publish_visual_pose>
+      <publish_sensor_pose>true</publish_sensor_pose>
+      <use_pose_vector_msg>false</use_pose_vector_msg>
+      <topic>/USV_M15003/pose</topic>
+      <update_frequency>30</update_frequency>
+    </plugin>
+  </model>
+</sdf>

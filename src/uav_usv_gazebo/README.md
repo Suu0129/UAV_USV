@@ -37,17 +37,72 @@ in `uav_usv_sim`.
 
 ## Run
 
-This workspace currently targets ROS 2 Humble. If your team uses another ROS 2
-distribution, make sure the Gazebo dependency versions in `CMakeLists.txt`
-match your local installation.
+This workspace currently targets ROS 2 Jazzy and Gazebo Harmonic 8.
 
 ```bash
 cd ~/UAV_USV
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 colcon build --packages-select uav_usv_gazebo
 source install/setup.bash
 ros2 run uav_usv_gazebo run_gz_world.sh
 ```
+
+## USV-M1500 wave buoyancy and differential thrust
+
+`USVWaveBuoyancyPlugin` applies forces at eight points distributed over the
+two M1500 hulls. Three analytic wave components provide local water height;
+point-to-point height differences create heave, pitch and roll without writing
+pose commands. The animated sea stays visual-only and `heterogeneous_332.sdf`
+does not contain a hard ocean collision plane.
+
+Build and start the world:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+colcon build --packages-up-to uav_usv_bringup --symlink-install \
+  --cmake-args -DPython3_EXECUTABLE=/usr/bin/python3
+source install/setup.bash
+
+export PX4_DIR=/path/to/PX4-Autopilot
+export GZ_SIM_RESOURCE_PATH="$(ros2 pkg prefix uav_usv_gazebo)/share/uav_usv_gazebo/models:$PX4_DIR/Tools/simulation/gz/models:${GZ_SIM_RESOURCE_PATH:-}"
+export GZ_SIM_SYSTEM_PLUGIN_PATH="$(ros2 pkg prefix uav_usv_gazebo)/lib/uav_usv_gazebo/plugins:${GZ_SIM_SYSTEM_PLUGIN_PATH:-}"
+ros2 run uav_usv_gazebo run_gz_world.sh heterogeneous_332.sdf
+```
+
+In another terminal, bridge the three boats and start their `cmd_vel`
+controllers. The world already contains the boats, so spawning remains off:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+ros2 launch uav_usv_gazebo spawn_usv_m1500_fleet.launch.py spawn:=false
+
+# Forward motion; publish continuously so the 0.5 s watchdog stays active.
+ros2 topic pub -r 10 /USV_M15001/cmd_vel geometry_msgs/msg/Twist \
+  "{linear: {x: 0.5}, angular: {z: 0.0}}"
+```
+
+Tune `sea_level`, wave amplitude / wavelength / speed, equilibrium depth and
+damping in `models/usv_m1500_sensor_boat/model.sdf`, then rerun
+`scripts/create_usv_m1500_demo_variants.py`. `enable_debug` is false by
+default; enabling it prints a throttled force and wetness diagnostic without
+adding visual markers.
+
+The engineering-scale model uses 35 kg, 0.10 m equilibrium immersion,
+0.15 m maximum sampled depth, linear damping `20 50 300` and angular damping
+`100 100 15`. Its three wave components are `(A, wavelength, angular speed)` =
+`(0.05, 10, 0.36)`, `(0.025, 5, 0.45)` and `(0.0125, 2.5, 0.54)`; an 8 s ramp
+avoids an impulsive load at startup. The 6x fleet generator scales mass,
+geometry and damping consistently, producing 7560 kg and wave amplitudes
+`0.30 / 0.15 / 0.075 m` in `heterogeneous_332`.
+
+If a boat sinks, first verify `total_mass` equals the sum of link masses, then
+reduce `equilibrium_depth` slightly. If it rises too high, reduce wave
+amplitudes or `max_submerge_depth`. For oscillation, increase the Z component
+of `linear_damping` and the roll / pitch components of `angular_damping`;
+reduce them if surge or steering becomes too sluggish. Keep the hard ocean
+collision disabled: shoreline and hull collisions still handle obstacle
+contacts.
 
 Run the isolated VRX-style world without changing the default world:
 
